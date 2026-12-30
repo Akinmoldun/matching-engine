@@ -56,7 +56,7 @@ add_executable(matching_engine_main src/main.cpp)
 target_link_libraries(matching_engine_main PRIVATE matching_engine)
 me_enable_warnings(matching_engine_main)
 
-add_executable(matching_engine_tests tests/main_test.cpp)
+add_executable(matching_engine_tests tests/main_test.cpp tests/feature_test.cpp)
 target_link_libraries(matching_engine_tests PRIVATE matching_engine GTest::gtest_main)
 add_test(NAME matching_engine_tests COMMAND matching_engine_tests)
 me_enable_warnings(matching_engine_tests)
