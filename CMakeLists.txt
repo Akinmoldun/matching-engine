@@ -1,0 +1,45 @@
+cmake_minimum_required(VERSION 3.20)
+project(matching-engine LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.14.0
+)
+FetchContent_MakeAvailable(googletest)
+
+FetchContent_Declare(
+    benchmark
+    GIT_REPOSITORY https://github.com/google/benchmark.git
+    GIT_TAG v1.8.3
+)
+FetchContent_MakeAvailable(benchmark)
+
+enable_testing()
+
+add_library(matching_engine
+    src/money/money.cpp
+    src/order/order.cpp
+    src/book/price_level.cpp
+    src/book/order_book.cpp
+    src/matching/engine.cpp
+    src/events/event.cpp
+    src/events/log.cpp
+    src/gateway/queue.cpp
+)
+target_include_directories(matching_engine PUBLIC include)
+
+add_executable(matching_engine_main src/main.cpp)
+target_link_libraries(matching_engine_main PRIVATE matching_engine)
+
+add_executable(matching_engine_tests tests/main_test.cpp)
+target_link_libraries(matching_engine_tests PRIVATE matching_engine GTest::gtest_main)
+add_test(NAME matching_engine_tests COMMAND matching_engine_tests)
+
+add_executable(matching_engine_bench benches/bench_main.cpp)
+target_link_libraries(matching_engine_bench PRIVATE matching_engine benchmark::benchmark)
