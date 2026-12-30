@@ -27,14 +27,14 @@ static void BM_MatchOne(benchmark::State& state) {
 BENCHMARK(BM_MatchOne);
 
 static void BM_ProcessN(benchmark::State& state) {
-    int n = state.range(0);
+    const int64_t n = state.range(0);
     for (auto _ : state) {
         Engine e;
-        for (int i = 0; i < n; i++) {
+        for (int64_t i = 0; i < n; i++) {
             if (i % 2 == 0)
-                e.process(Order{(uint64_t)(i+1), Side::Sell, OrderType::Limit, Price(1000 + (i % 5)), Quantity(10), Quantity(10), 0, 0});
+                e.process(Order{static_cast<uint64_t>(i+1), Side::Sell, OrderType::Limit, Price(1000 + (i % 5)), Quantity(10), Quantity(10), 0, 0});
             else
-                e.process(Order{(uint64_t)(i+1), Side::Buy, OrderType::Limit, Price(1005), Quantity(10), Quantity(10), 0, 0});
+                e.process(Order{static_cast<uint64_t>(i+1), Side::Buy, OrderType::Limit, Price(1005), Quantity(10), Quantity(10), 0, 0});
         }
     }
 }
