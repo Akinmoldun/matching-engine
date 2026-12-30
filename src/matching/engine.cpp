@@ -1,12 +1,19 @@
 #include "matching/engine.hpp"
 #include <algorithm>
+#include <deque>
 #include <iterator>
 
 namespace me {
 
+namespace {
+bool is_stop(OrderType t) { return t == OrderType::Stop || t == OrderType::StopLimit; }
+} // namespace
+
 bool valid_order(const Order& o, std::string& reason) {
     if (o.qty.value <= 0) { reason = "zero or negative quantity"; return false; }
     if (o.type == OrderType::Limit && o.price.value < 0) { reason = "negative price"; return false; }
+    if (o.type == OrderType::StopLimit && o.price.value < 0) { reason = "negative price"; return false; }
+    if (is_stop(o.type) && o.stop_price.value <= 0) { reason = "zero or negative stop price"; return false; }
     if (o.id == 0) { reason = "invalid order id"; return false; }
     return true;
 }
@@ -20,7 +27,7 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming) {
     while (inc.qty.value > 0 && !opposite.empty()) {
         auto it = is_buy ? opposite.begin() : std::prev(opposite.end());
         const Price best = it->first;
-        if (inc.type == OrderType::Limit &&
+        if ((inc.type == OrderType::Limit || inc.type == OrderType::StopLimit) &&
             (is_buy ? best.value > inc.price.value : best.value < inc.price.value)) {
             break;
         }
@@ -34,6 +41,7 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming) {
             t.price = resting.price;
             t.qty = Quantity(q);
             t.ts = inc.ts;
+            t.symbol = inc.symbol;
             trades.push_back(t);
             inc.qty = Quantity(inc.qty.value - q);
             resting.qty = Quantity(resting.qty.value - q);
@@ -46,11 +54,79 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming) {
         if (lvl.orders.empty()) opposite.erase(it);
     }
 
-    if (inc.qty.value > 0 && inc.type == OrderType::Limit) {
+    if (inc.qty.value > 0 && (inc.type == OrderType::Limit || inc.type == OrderType::StopLimit)) {
         book.add_order(inc);
     }
     // market remainder is cancelled (no rest)
     return trades;
+}
+
+std::vector<Trade> Engine::execute(const Order& ord) {
+    auto trades = match_order(book_, ord);
+    for (const auto& t : trades) {
+        Event te;
+        te.ts = t.ts;
+        te.type = EventType::TradeExecuted;
+        TradePayload tp;
+        tp.trade = t;
+        te.payload = tp;
+        log_.append(te);
+    }
+    if (ord.type == OrderType::Market) {
+        int64_t filled = 0;
+        for (const auto& t : trades) filled += t.qty.value;
+        if (filled < ord.qty.value) {
+            Event ce;
+            ce.ts = ord.ts;
+            ce.type = EventType::OrderCancelled;
+            OrderCancelledPayload cp;
+            cp.id = ord.id;
+            ce.payload = cp;
+            log_.append(ce);
+        }
+    }
+    return trades;
+}
+
+std::vector<Trade> Engine::trigger_stops(const std::vector<Trade>& trades) {
+    std::vector<Trade> all;
+    std::deque<Trade> pending(trades.begin(), trades.end());
+    while (!pending.empty()) {
+        const Trade t = pending.front();
+        pending.pop_front();
+        bool triggered = true;
+        while (triggered) {
+            triggered = false;
+            for (auto it = stop_orders_.begin(); it != stop_orders_.end(); ++it) {
+                const bool hit = (it->side == Side::Buy)
+                                     ? t.price.value >= it->stop_price.value
+                                     : t.price.value <= it->stop_price.value;
+                if (!hit) continue;
+
+                Order o = *it;
+                stop_orders_.erase(it);
+                o.type = (o.type == OrderType::Stop) ? OrderType::Market : OrderType::Limit;
+                o.original_qty = o.qty;
+
+                Event ev;
+                ev.ts = o.ts;
+                ev.type = EventType::StopTriggered;
+                StopTriggeredPayload sp;
+                sp.order = o;
+                ev.payload = sp;
+                log_.append(ev);
+
+                auto new_trades = execute(o);
+                for (const auto& nt : new_trades) {
+                    all.push_back(nt);
+                    pending.push_back(nt);
+                }
+                triggered = true;
+                break;
+            }
+        }
+    }
+    return all;
 }
 
 Engine::ProcessResult Engine::process(const Order& incoming) {
@@ -68,7 +144,7 @@ Engine::ProcessResult Engine::process(const Order& incoming) {
         return res;
     };
 
-    if (book_.has_order(incoming.id)) return reject("duplicate order id");
+    if (has_order(incoming.id)) return reject("duplicate order id");
 
     Order ord = incoming;
     ord.original_qty = ord.qty;
@@ -86,39 +162,38 @@ Engine::ProcessResult Engine::process(const Order& incoming) {
     acc.payload = ap;
     log_.append(acc);
 
-    auto trades = match_order(book_, ord);
-    for (const auto& t : trades) {
-        Event te;
-        te.ts = t.ts;
-        te.type = EventType::TradeExecuted;
-        TradePayload tp;
-        tp.trade = t;
-        te.payload = tp;
-        log_.append(te);
+    if (is_stop(ord.type)) {
+        stop_orders_.push_back(ord);
+        res.accepted = true;
+        return res;
     }
 
-    if (ord.type == OrderType::Market) {
-        int64_t filled = 0;
-        for (const auto& t : trades) filled += t.qty.value;
-        if (filled < ord.qty.value) {
-            Event ce;
-            ce.ts = ord.ts;
-            ce.type = EventType::OrderCancelled;
-            OrderCancelledPayload cp;
-            cp.id = ord.id;
-            ce.payload = cp;
-            log_.append(ce);
-        }
-    }
-
+    res.trades = execute(ord);
+    auto stop_trades = trigger_stops(res.trades);
+    res.trades.insert(res.trades.end(), stop_trades.begin(), stop_trades.end());
     res.accepted = true;
-    res.trades = trades;
     return res;
 }
 
+bool Engine::has_order(OrderId id) const {
+    if (book_.has_order(id)) return true;
+    return std::any_of(stop_orders_.begin(), stop_orders_.end(),
+                       [id](const Order& o) { return o.id == id; });
+}
+
 bool Engine::cancel(OrderId id) {
-    if (!book_.has_order(id)) return false;
-    if (!book_.cancel_order(id)) return false;
+    bool cancelled = false;
+    if (book_.has_order(id)) {
+        cancelled = book_.cancel_order(id);
+    } else {
+        auto it = std::find_if(stop_orders_.begin(), stop_orders_.end(),
+                               [id](const Order& o) { return o.id == id; });
+        if (it != stop_orders_.end()) {
+            stop_orders_.erase(it);
+            cancelled = true;
+        }
+    }
+    if (!cancelled) return false;
     Event ev;
     ev.type = EventType::OrderCancelled;
     OrderCancelledPayload p;
@@ -155,15 +230,7 @@ bool Engine::replace(OrderId id, Price new_price, Quantity new_qty) {
     ae.payload = ap;
     log_.append(ae);
 
-    auto trades = match_order(book_, newo);
-    for (const auto& t : trades) {
-        Event te;
-        te.type = EventType::TradeExecuted;
-        TradePayload tp;
-        tp.trade = t;
-        te.payload = tp;
-        log_.append(te);
-    }
+    auto trades = execute(newo);
 
     Event re;
     re.type = EventType::OrderReplaced;
@@ -172,6 +239,8 @@ bool Engine::replace(OrderId id, Price new_price, Quantity new_qty) {
     rp.new_order = newo;
     re.payload = rp;
     log_.append(re);
+
+    trigger_stops(trades);
     return true;
 }
 

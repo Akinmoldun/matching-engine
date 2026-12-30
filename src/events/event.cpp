@@ -7,21 +7,24 @@ void wu64(std::vector<uint8_t>& b, uint64_t v){ for(int i=0;i<8;i++){ b.push_bac
 void wi64(std::vector<uint8_t>& b, int64_t v){ wu64(b,(uint64_t)v); }
 void wu8(std::vector<uint8_t>& b, uint8_t v){ b.push_back(v); }
 void wu32(std::vector<uint8_t>& b, uint32_t v){ for(int i=0;i<4;i++) b.push_back((uint8_t)(v>>(i*8))); }
+
+// (helpers below use unsigned loop indexes to keep -Wsign-conversion clean)
 void wstr2(std::vector<uint8_t>& b, const std::string& s){
     wu32(b, (uint32_t)s.size());
     for(char c: s) b.push_back((uint8_t)c);
 }
 uint64_t ru64(const std::vector<uint8_t>& b, size_t& off){
-    uint64_t v=0; for(int i=0;i<8;i++) v |= (uint64_t)b[off+i]<<(i*8); off+=8; return v;
+    uint64_t v=0; for(size_t i=0;i<8;i++) v |= (uint64_t)b[off+i]<<(i*8); off+=8; return v;
 }
 int64_t ri64(const std::vector<uint8_t>& b, size_t& off){ return (int64_t)ru64(b,off); }
 uint8_t ru8(const std::vector<uint8_t>& b, size_t& off){ return b[off++]; }
 uint32_t ru32(const std::vector<uint8_t>& b, size_t& off){
-    uint32_t v=0; for(int i=0;i<4;i++) v |= (uint32_t)b[off+i]<<(i*8); off+=4; return v;
+    uint32_t v=0; for(size_t i=0;i<4;i++) v |= (uint32_t)b[off+i]<<(i*8); off+=4; return v;
 }
 std::string rstr(const std::vector<uint8_t>& b, size_t& off){
     uint32_t n = ru32(b,off);
-    std::string s(b.begin()+off, b.begin()+off+n);
+    std::string s(b.begin()+static_cast<std::ptrdiff_t>(off),
+                  b.begin()+static_cast<std::ptrdiff_t>(off+n));
     off += n;
     return s;
 }
@@ -35,6 +38,8 @@ void write_order(std::vector<uint8_t>& b, const Order& o){
     wi64(b,o.original_qty.value);
     wu64(b,o.ts);
     wu64(b,o.account_id);
+    wi64(b,o.stop_price.value);
+    wstr2(b,o.symbol);
 }
 Order read_order(const std::vector<uint8_t>& b, size_t& off){
     Order o;
@@ -46,6 +51,8 @@ Order read_order(const std::vector<uint8_t>& b, size_t& off){
     o.original_qty = Quantity(ri64(b,off));
     o.ts = ru64(b,off);
     o.account_id = ru64(b,off);
+    o.stop_price = Price(ri64(b,off));
+    o.symbol = rstr(b,off);
     return o;
 }
 void write_trade(std::vector<uint8_t>& b, const Trade& t){
@@ -54,6 +61,7 @@ void write_trade(std::vector<uint8_t>& b, const Trade& t){
     wi64(b,t.price.value);
     wi64(b,t.qty.value);
     wu64(b,t.ts);
+    wstr2(b,t.symbol);
 }
 Trade read_trade(const std::vector<uint8_t>& b, size_t& off){
     Trade t;
@@ -62,6 +70,7 @@ Trade read_trade(const std::vector<uint8_t>& b, size_t& off){
     t.price = Price(ri64(b,off));
     t.qty = Quantity(ri64(b,off));
     t.ts = ru64(b,off);
+    t.symbol = rstr(b,off);
     return t;
 }
 }
@@ -95,6 +104,9 @@ std::vector<uint8_t> serialize_events(const std::vector<Event>& events){
                 write_order(b, p.new_order);
                 break;
             }
+            case EventType::StopTriggered:
+                write_order(b, std::get<StopTriggeredPayload>(e.payload).order);
+                break;
         }
     }
     return b;
@@ -124,6 +136,9 @@ std::vector<Event> deserialize_events(const std::vector<uint8_t>& data){
             }
             case EventType::OrderReplaced: {
                 OrderReplacedPayload p; p.old_id = ru64(data,off); p.new_order = read_order(data,off); e.payload = p; break;
+            }
+            case EventType::StopTriggered: {
+                StopTriggeredPayload p; p.order = read_order(data,off); e.payload = p; break;
             }
         }
         events.push_back(e);
