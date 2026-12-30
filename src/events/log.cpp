@@ -17,7 +17,13 @@ OrderBook EventLog::replay() const {
         switch (e.type) {
             case EventType::OrderAccepted: {
                 const Order& o = std::get<OrderAcceptedPayload>(e.payload).order;
+                if (o.type == OrderType::Stop || o.type == OrderType::StopLimit) break;
                 if (book.has_order(o.id)) break;
+                match_order(book, o);
+                break;
+            }
+            case EventType::StopTriggered: {
+                const Order& o = std::get<StopTriggeredPayload>(e.payload).order;
                 match_order(book, o);
                 break;
             }

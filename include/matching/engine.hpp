@@ -15,6 +15,7 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming);
 bool valid_order(const Order& o, std::string& reason);
 
 // High-level engine: validates, matches, logs events, manages lifecycle.
+// Each Engine owns one instrument. Use ShardedEngine for many instruments.
 class Engine {
 public:
     Engine() = default;
@@ -34,12 +35,18 @@ public:
     EventLog& log() { return log_; }
     const EventLog& log() const { return log_; }
 
-    // duplicate id check
-    bool has_order(OrderId id) const { return book_.has_order(id); }
+    // True for resting limit orders and untriggered stop orders.
+    bool has_order(OrderId id) const;
+    size_t stop_order_count() const { return stop_orders_.size(); }
 
 private:
+    std::vector<Trade> execute(const Order& ord);
+    // Triggers stops hit by these trades (cascading). Returns the trades caused by stops.
+    std::vector<Trade> trigger_stops(const std::vector<Trade>& trades);
+
     OrderBook book_;
     EventLog log_;
+    std::vector<Order> stop_orders_; // accepted, waiting for trigger
 };
 
 } // namespace me

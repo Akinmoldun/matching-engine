@@ -4,7 +4,7 @@ namespace me {
 
 std::optional<int64_t> checked_mul(int64_t a, int64_t b) {
 #if defined(__SIZEOF_INT128__)
-    __int128 r = (__int128)a * (__int128)b;
+    __extension__ __int128 r = (__int128)a * (__int128)b;
     if (r < INT64_MIN || r > INT64_MAX) return std::nullopt;
     return (int64_t)r;
 #else

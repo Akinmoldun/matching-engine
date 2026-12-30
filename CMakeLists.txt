@@ -9,6 +9,16 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
+function(me_enable_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE
+            -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion
+        )
+    endif()
+endfunction()
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
@@ -36,15 +46,21 @@ add_library(matching_engine
     src/events/event.cpp
     src/events/log.cpp
     src/gateway/queue.cpp
+    src/engine/sharded_engine.cpp
+    src/feed/csv_feed.cpp
 )
 target_include_directories(matching_engine PUBLIC include)
+me_enable_warnings(matching_engine)
 
 add_executable(matching_engine_main src/main.cpp)
 target_link_libraries(matching_engine_main PRIVATE matching_engine)
+me_enable_warnings(matching_engine_main)
 
 add_executable(matching_engine_tests tests/main_test.cpp)
 target_link_libraries(matching_engine_tests PRIVATE matching_engine GTest::gtest_main)
 add_test(NAME matching_engine_tests COMMAND matching_engine_tests)
+me_enable_warnings(matching_engine_tests)
 
 add_executable(matching_engine_bench benches/bench_main.cpp)
 target_link_libraries(matching_engine_bench PRIVATE matching_engine benchmark::benchmark)
+me_enable_warnings(matching_engine_bench)

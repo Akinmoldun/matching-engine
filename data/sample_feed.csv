@@ -1,0 +1,10 @@
+# Text market-data feed: symbol,side,type,price,qty[,stop_price][,id]
+symbol,side,type,price,qty,stop_price,id
+AAPL,sell,limit,1000,10,,1
+AAPL,buy,limit,1005,6,,2
+AAPL,buy,stop,0,5,1010,3
+AAPL,sell,limit,1010,5,,4
+MSFT,sell,limit,500,4,,5
+MSFT,buy,stop,0,2,490,6
+MSFT,sell,limit,490,2,,7
+MSFT,buy,limit,495,3,,8
