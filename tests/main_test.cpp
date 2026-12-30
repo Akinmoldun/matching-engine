@@ -46,6 +46,12 @@ TEST(CheckedMulTest, Overflow) {
     auto r2 = checked_mul(100, 200);
     ASSERT_TRUE(r2.has_value());
     EXPECT_EQ(*r2, 20000);
+    EXPECT_FALSE(checked_mul(INT64_MIN, -1).has_value());
+    EXPECT_FALSE(checked_mul(-2, INT64_MAX).has_value());
+    ASSERT_TRUE(checked_mul(-3, -4).has_value());
+    EXPECT_EQ(*checked_mul(-3, -4), 12);
+    ASSERT_TRUE(checked_mul(0, INT64_MAX).has_value());
+    EXPECT_EQ(*checked_mul(0, INT64_MAX), 0);
 }
 
 // ---- Order book ----
@@ -134,7 +140,6 @@ TEST(BookTest, ReplaceOrder) {
 // ---- Matching ----
 TEST(MatchTest, BuyMatchesSell) {
     OrderBook b;
-    Engine e; // use engine? We'll use match_order directly
     // resting sell at 1000
     match_order(b, Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(10), Quantity(10), 1, 0});
     auto trades = match_order(b, Order{2, Side::Buy, OrderType::Limit, Price(1005), Quantity(6), Quantity(6), 2, 0});
@@ -238,6 +243,14 @@ TEST(EngineTest, ZeroQtyRejected) {
     Engine e;
     auto r = e.process(Order{1, Side::Buy, OrderType::Limit, Price(1000), Quantity(0), Quantity(0), 0, 0});
     EXPECT_FALSE(r.accepted);
+}
+TEST(EngineTest, OriginalQtyDefaultsToQty) {
+    Engine e;
+    auto r = e.process(Order{1, Side::Buy, OrderType::Limit, Price(1000), Quantity(5), Quantity(0), 0, 0});
+    EXPECT_TRUE(r.accepted);
+    auto o = e.book().find_order(1);
+    ASSERT_TRUE(o.has_value());
+    EXPECT_EQ(o->original_qty.value, 5);
 }
 TEST(EngineTest, NegativePriceRejected) {
     Engine e;
@@ -344,6 +357,18 @@ TEST(EventTest, SerializeRoundTrip) {
     EXPECT_EQ(b1.best_bid(), b2.best_bid());
     EXPECT_EQ(b1.best_ask(), b2.best_ask());
 }
+TEST(EventTest, ReplayAfterReplace) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
+    e.process(Order{2, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
+    ASSERT_TRUE(e.replace(1, Price(1000), Quantity(8)));
+    auto book2 = e.log().replay();
+    EXPECT_EQ(book2.order_index.size(), e.book().order_index.size());
+    auto o = book2.find_order(1);
+    ASSERT_TRUE(o.has_value());
+    EXPECT_EQ(o->qty.value, 8);
+    EXPECT_EQ(book2.asks.at(Price(1000)).orders.front().id, 2u);
+}
 TEST(EventTest, ReplayIdempotent) {
     Engine e;
     e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
@@ -379,20 +404,16 @@ TEST(ConcurrencyTest, ConcurrentSubmissions) {
     for (int i = 0; i < 4; i++) {
         producers.emplace_back([&]() {
             for (int j = 0; j < N / 4; j++) {
-                int id = 1000 + j * 4 + i; // may collide? ensure unique
-                // use atomic-ish unique by thread
                 q.push(Order{(uint64_t)(10000 + (i * 1000) + j), Side::Buy, OrderType::Limit, Price(900), Quantity(1), Quantity(1), 0, 0});
             }
         });
     }
     for (auto& t : producers) t.join();
-    // process all
     int processed = 0;
     Order o;
     while (q.try_pop(o)) {
-        auto r = e.process(o);
-        if (r.accepted) processed++;
-        else processed++; // rejected counts too
+        e.process(o);
+        processed++;
     }
     EXPECT_EQ(processed, N);
 }
@@ -422,8 +443,6 @@ TEST(RandomTest, Invariants) {
     for (int i = 0; i < 2000; i++) {
         Side s = side(rng) ? Side::Buy : Side::Sell;
         Order o{(uint64_t)(30000 + i), s, OrderType::Limit, Price(price(rng)), Quantity(qty(rng)), Quantity(qty(rng)), 0, 0};
-        // fix original_qty
-        o.original_qty = o.qty;
         e.process(o);
         // invariant: total qty non-negative per level
         for (const auto& [p, lvl] : e.book().bids) EXPECT_GE(lvl.total_qty.value, 0);
@@ -436,7 +455,6 @@ TEST(RandomTest, ReplayMatches) {
     for (int i = 0; i < 500; i++) {
         Side s = (i % 2 == 0) ? Side::Buy : Side::Sell;
         Order o{(uint64_t)(40000 + i), s, OrderType::Limit, Price(995 + (i % 10)), Quantity(1 + (i % 4)), Quantity(1 + (i % 4)), 0, 0};
-        o.original_qty = o.qty;
         e.process(o);
     }
     auto b1 = e.book();
