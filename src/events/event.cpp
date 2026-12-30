@@ -1,5 +1,4 @@
 #include "events/event.hpp"
-#include <cstring>
 
 namespace me {
 

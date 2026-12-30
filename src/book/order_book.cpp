@@ -40,20 +40,10 @@ bool OrderBook::cancel_order(OrderId id) {
 }
 
 bool OrderBook::replace_order(OrderId id, Price new_price, Quantity new_qty, Order& out_new) {
-    auto li = order_index.find(id);
-    if (li == order_index.end()) return false;
-    Location loc = li->second;
-    auto& side_map = (loc.side == Side::Buy) ? bids : asks;
-    auto it = side_map.find(loc.price);
-    if (it == side_map.end()) return false;
-    auto oit = std::find_if(it->second.orders.begin(), it->second.orders.end(),
-                            [id](const Order& o){ return o.id == id; });
-    if (oit == it->second.orders.end()) return false;
-    Order old = *oit;
-    // cancel old
+    auto old = find_order(id);
+    if (!old) return false;
     if (!cancel_order(id)) return false;
-    // build new
-    out_new = old;
+    out_new = *old;
     out_new.price = new_price;
     out_new.qty = new_qty;
     out_new.original_qty = new_qty;

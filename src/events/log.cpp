@@ -26,15 +26,9 @@ OrderBook EventLog::replay() const {
                 book.cancel_order(id);
                 break;
             }
-            case EventType::OrderReplaced: {
-                const auto& p = std::get<OrderReplacedPayload>(e.payload);
-                if (!book.has_order(p.old_id)) break;
-                book.cancel_order(p.old_id);
-                if (!book.has_order(p.new_order.id)) {
-                    match_order(book, p.new_order);
-                }
+            case EventType::OrderReplaced:
+                // Replay of the preceding cancel + accept events already applied this change.
                 break;
-            }
             default: break;
         }
     }
