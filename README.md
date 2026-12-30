@@ -1,58 +1,179 @@
 # matching-engine
 
-A price-time priority limit order book in C++.
+[![CI](https://github.com/Akinmoldun/matching-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akinmoldun/matching-engine/actions/workflows/ci.yml)
 
-## What it does
+A price-time priority limit order book and matching engine written in C++17. It handles limit, market, stop and stop-limit orders, records every state change in an append-only event log, rebuilds book state by replay, and runs many instruments in parallel with one book per symbol.
 
-Matches buy and sell limit/market orders by price-time priority. Records an event log that can be replayed to rebuild book state. Uses integer minor units for money (LedgerX style) to avoid floating point.
+This is the trading-side sibling of my [LedgerX](https://github.com/Akinmoldun/LedgerX) project. LedgerX moves and records money. This engine matches orders and records fills.
 
-## How to run
+## Where this comes from: the LedgerX link
+
+I built [LedgerX](https://github.com/Akinmoldun/LedgerX) first: a double-entry financial ledger API in Java with deterministic locking, an append-only event log and explicit design decisions in `DECISIONS.md`. Several ideas from that project are reused here:
+
+| Idea | In LedgerX | In this engine |
+|---|---|---|
+| Exact money | `amountMinor` as `long` plus an ISO-4217 currency code; no floating point in money paths | `Money` uses `int64_t` minor units plus a 3-letter currency code; `Price` and `Quantity` are integer ticks |
+| Append-only history | `ledger_events` and `audit_log` store every change | `EventLog` stores accepted, rejected, cancelled, replaced, triggered and trade events |
+| State from history | Audit and reconciliation read the event history | `EventLog::replay()` rebuilds the order book from the log |
+| Documented trade-offs | `DECISIONS.md` and README trade-off section | Design decisions below, plus a simple architecture |
+| Safe arithmetic | Database constraints and checked operations | `checked_mul` detects overflow with a portable fallback |
+
+The engine does not depend on LedgerX. It applies the same mindset to a different problem: keep money exact, keep a full audit trail, and make choices explicit.
+
+## Features
+
+- **Price-time priority matching**: best price first, FIFO inside a price level.
+- **Order types**: limit, market, stop (stop-market) and stop-limit.
+- **Order lifecycle**: process, cancel, replace. Replace cancels and re-adds, so the order keeps its ID but loses time priority.
+- **Event log**: append, serialize, deserialize, replay. Each event has a monotonic sequence number.
+- **Multi-instrument sharding**: `ShardedEngine` routes each order to the book for its symbol. Each instrument has its own book and its own lock.
+- **Text market-data feed**: `CsvFeed` reads order messages from a CSV stream and routes them into the sharded engine.
+- **Thread-safe input queue**: `ThreadSafeQueue` lets producer threads hand orders to the engine.
+- **Strict warnings**: GCC and Clang build with `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion`; MSVC builds with `/W4 /permissive- /utf-8`.
+- **CI**: GitHub Actions builds and runs `ctest` in Release on Linux and Windows.
+
+## Project layout
+
+```text
+include/
+  money/money.hpp        Money, Price, Quantity, checked_mul
+  order/order.hpp        Order, Trade, Side, OrderType
+  book/price_level.hpp   PriceLevel (FIFO deque, total qty)
+  book/order_book.hpp    OrderBook (price maps + order index)
+  matching/engine.hpp    match_order, valid_order, Engine (lifecycle, stops, events)
+  events/event.hpp       Event types and payloads
+  events/log.hpp         EventLog (append, replay, serialize)
+  gateway/queue.hpp      ThreadSafeQueue
+  engine/sharded_engine.hpp  ShardedEngine (one book per symbol)
+  feed/csv_feed.hpp      CsvFeed (CSV market-data feed adapter)
+src/                     implementations of the headers above + main.cpp (CLI)
+tests/main_test.cpp      72 GoogleTest cases
+benches/bench_main.cpp   Google Benchmark cases
+data/sample_feed.csv     sample feed file for the CLI
+CMakeLists.txt           build, tests, benchmarks, warning flags
+.github/workflows/ci.yml Linux + Windows Release CI
+```
+
+## Build, test and benchmark
+
+You need CMake 3.20+ and a C++17 compiler. CMake downloads GoogleTest and Google Benchmark with `FetchContent`.
 
 ```bash
 cmake -S . -B build
 cmake --build build
-ctest --test-dir build
+ctest --test-dir build --output-on-failure
 ./build/matching_engine_bench
-./build/matching_engine_main
-./build/matching_engine_main --orders orders.csv
 ```
 
-## Architecture
+The default build type is Release. On a multi-config generator, such as Visual Studio, pass `--config Release` to the build and `-C Release` to `ctest`.
 
-- `money/`: Price, Quantity, Money value types (int64 ticks).
-- `order/`: Order, Trade.
-- `book/`: PriceLevel, OrderBook (std::map price levels, unordered_map index).
-- `matching/`: match_order, Engine (validation, lifecycle, events).
-- `events/`: Event, EventLog (append, replay, serialize).
-- `gateway/`: ThreadSafeQueue for concurrent input.
+## Using the CLI
 
-## Design decisions
+```bash
+# Built-in demo
+./build/matching_engine_main
 
-- Why price-time priority: standard exchange matching rule.
-- Why single-threaded engine: simpler and faster for one instrument; input queue for producers.
-- Why integer minor units: exact money, no floating point (LedgerX style).
-- Why event log and replay: audit and recovery; replay reconstructs state.
+# Simple single-instrument CSV: side,price,qty[,id]
+./build/matching_engine_main --orders orders.csv
 
-Trade-off: single-threaded engine cannot scale across instruments in one process; sharding is future work.
+# Market-data feed with symbols and stop orders
+./build/matching_engine_main --feed data/sample_feed.csv
+```
+
+### Feed format
+
+One order per line:
+
+```text
+symbol,side,type,price,qty[,stop_price][,id]
+```
+
+- `side`: `buy` or `sell`
+- `type`: `limit`, `market`, `stop`, `stoplimit` (also `stop-limit`)
+- `price`, `qty`, `stop_price`: integer ticks
+- `id`: optional. If missing, the feed assigns the next ID.
+- Blank lines, lines starting with `#`, and a header line starting with `symbol,` are skipped.
+- Bad lines are skipped and counted. The CLI prints a summary when a file contains bad lines.
+
+## Matching rules
+
+- **Price-time priority**: an incoming order matches the best opposite price first. Inside one price level, older orders match first.
+- **Trade price**: the resting order's price.
+- **Limit order**: matches while the opposite best price crosses its limit. A remainder rests in the book.
+- **Market order**: matches at any price. A remainder is cancelled and logged as `OrderCancelled`.
+- **Stop order** (stop-market): waits outside the book until a trade prints at or above its stop price (buy) or at or below its stop price (sell). It then becomes a market order and matches.
+- **Stop-limit order**: uses the same trigger rule, then becomes a limit order at its limit price.
+- **Stop cascade**: when a triggered stop order causes new trades, those trades can trigger more stops. The engine drains this queue until no stop is left to trigger.
+- **Untriggered stops** stay out of the order book. You can cancel them. Replace works on resting book orders only.
+- **Self-trades** are allowed in this engine. A real venue may prefer to prevent them.
+- **Duplicate IDs** are rejected while the order is resting or waiting as a stop.
+
+Stop triggering uses the last trade price only. An order that rests without trading does not trigger stops.
+
+## Event log and replay
+
+Every accepted operation writes events in order: `OrderAccepted`, `TradeExecuted`, `OrderCancelled`, `OrderReplaced`, `StopTriggered` and `OrderRejected`. Trade events carry the fill price, quantity and both order IDs.
+
+`EventLog::replay()` starts from an empty book and re-applies accepted orders, triggered stops and cancels. This rebuilds the order book state. Untriggered stop orders are not part of the replayed book because they were never in the book.
+
+The log can be serialized to bytes and loaded back. Replay of a loaded log gives the same book.
+
+## Multi-instrument sharding
+
+`ShardedEngine` keeps one `Engine` per symbol:
+
+```cpp
+ShardedEngine router;
+router.submit(order);          // routes by order.symbol
+router.best_bid("AAPL");
+router.best_ask("AAPL");
+router.instrument_count();
+```
+
+- Each symbol has its own lock and its own thread-safe book, so different symbols do not block each other.
+- Orders for the same symbol use the same shard and keep FIFO order.
+- The map of symbols is locked only to find or create a shard.
+
+## Market-data feed
+
+`CsvFeed` is a text feed adapter. It turns CSV lines from any `std::istream` (a file or stdin) into `Order` messages. The CLI `--feed` mode pipes them into a `ShardedEngine` and prints trades and final top-of-book per symbol. See `data/sample_feed.csv`.
+
+This is a file or stream adapter, not a live exchange protocol. Binary exchange protocols such as ITCH, OUCH or FIX are listed under future work.
+
+## Design decisions and trade-offs
+
+- **Money as integer minor units**: `Price` and `Quantity` hold `int64_t` ticks. No floating point touches money. `checked_mul` guards multiplications and returns `std::nullopt` on overflow. GCC and Clang use `__int128`; MSVC uses a portable bounds check.
+- **One single-threaded engine per instrument, sharded by symbol**: a single-threaded book is simple and fast. Cross-instrument parallelism comes from sharding, not from locks inside the book. The cost is one lock per shard on `submit` and no cross-instrument atomic snapshot.
+- **Event log as the source of truth**: replay gives audit and recovery. The cost is memory for the log, which grows with every event. Snapshots would be the next step for long-running books.
+- **Replace = cancel + re-add**: keeps one ID but loses time priority. This is simple and matches the common exchange rule.
+- **Stop orders held outside the book**: stops do not add liquidity until triggered. Untriggered stops are not rebuilt by `replay()`, only the book is.
+- **Market remainder cancelled**: a market order never rests. The cancel is logged so the log shows where the quantity went.
+- **Note on quantity**: a partially filled limit order that rests keeps `original_qty` equal to the full incoming quantity. Its `qty` is the remainder. This keeps audit data complete.
 
 ## Benchmarks
 
-Release build numbers (2 cores, ~3.3 GHz):
+Release build on 2 cores at about 3.3 GHz. Run `matching_engine_bench` to reproduce.
 
 | Benchmark | Time |
 |---|---|
-| Add order (empty book) | 236 ns |
-| Match one order (single trade) | 303 ns |
-| Process 1000 orders | 632 us (~1.6M orders/sec) |
-| Process 10000 orders | 5.5 ms (~1.8M orders/sec) |
-| Cancel order | 259 ns |
+| Add order (empty book) | ~242 ns |
+| Match one order (single trade) | ~417 ns |
+| Process 1,000 orders | ~1.16 ms (~0.9M orders/sec) |
+| Process 10,000 orders | ~9.8 ms (~1.0M orders/sec) |
+| Cancel order | ~291 ns |
 
-Run `matching_engine_bench` for throughput and latency numbers.
+These numbers were measured after adding the `symbol` field to orders and trades. That field uses `std::string` (small string storage), so copying orders and trades now costs more than in earlier runs.
 
-## Tests
+## Tests and CI
 
-`ctest` runs GoogleTest suite (money, book, matching, lifecycle, events, concurrency, randomized).
+- `ctest` runs one GoogleTest binary with 72 test cases: money, checked multiply, book, matching, lifecycle, event log, replay, stop orders, sharding, feed parsing, concurrency and randomized invariants.
+- GitHub Actions runs the same build and `ctest` in Release on `ubuntu-latest` and `windows-latest` for pushes to `main` and pull requests.
 
-## Future work
+## Known limits and next steps
 
-Multi-instrument sharding, real market data feed, stop orders.
+- Live exchange feed protocols (ITCH, OUCH, FIX) are not included. `CsvFeed` is a text adapter.
+- Stop orders trigger on trade price only, not on quote changes.
+- Replace does not apply to stop orders.
+- No snapshot compaction for the event log.
+- No self-trade prevention, no iceberg or trailing orders.
+- Shards live in one process. Cross-process distribution and order-book market data publishing are future work.
