@@ -36,7 +36,7 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming,
         }
         auto& lvl = it->second;
         bool level_erased = false;
-        while (inc.qty.value > 0 && !lvl.orders.empty() && !level_erased) {
+        while (!level_erased && inc.qty.value > 0 && !lvl.orders.empty()) {
             Order& resting = lvl.orders.front();
             // Self-trade prevention (CancelResting): when the incoming order
             // reaches a resting order with the same non-zero account, cancel
