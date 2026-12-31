@@ -550,7 +550,7 @@ std::filesystem::path find_cli_binary() {
 
 TEST(CliTest, RejectsBadSideAndSkipsBadLines) {
     auto bin = find_cli_binary();
-    ASSERT_FALSE(bin.empty()) << "matching_engine_main not found";
+    ASSERT_FALSE(bin.empty()) << "matching_engine_main not found; exe_dir=" << exe_dir();
     auto tmp_dir = std::filesystem::temp_directory_path();
     auto input = tmp_dir / "me_cli_bug6_input.csv";
     auto output = tmp_dir / "me_cli_bug6_output.txt";
