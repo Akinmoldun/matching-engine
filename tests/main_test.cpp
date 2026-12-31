@@ -8,6 +8,11 @@
 
 #include <gtest/gtest.h>
 #include <climits>
+#include <cstdint>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <thread>
 #include <vector>
 #include <random>
@@ -490,4 +495,50 @@ TEST(EventTest, EventCountReasonable) {
     Engine e;
     e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
     EXPECT_GE(e.log().size(), 1u);
+}
+
+// ---- CLI input handling (bug 6) ----
+namespace {
+std::filesystem::path find_cli_binary() {
+    std::vector<std::filesystem::path> candidates = {
+        "matching_engine_main", "matching_engine_main.exe",
+        "./matching_engine_main", "./matching_engine_main.exe",
+        "build-ci/matching_engine_main", "build-ci/matching_engine_main.exe",
+        "build/matching_engine_main", "build/matching_engine_main.exe",
+        "../matching_engine_main", "../matching_engine_main.exe",
+        "build/Release/matching_engine_main.exe",
+        "build/Debug/matching_engine_main.exe",
+        "Release/matching_engine_main.exe", "Debug/matching_engine_main.exe"};
+    for (const auto& c : candidates) {
+        if (std::filesystem::exists(c)) return std::filesystem::absolute(c);
+    }
+    return {};
+}
+}
+
+TEST(CliTest, RejectsBadSideAndSkipsBadLines) {
+    auto bin = find_cli_binary();
+    ASSERT_FALSE(bin.empty()) << "matching_engine_main not found";
+    auto tmp_dir = std::filesystem::temp_directory_path();
+    auto input = tmp_dir / "me_cli_bug6_input.csv";
+    auto output = tmp_dir / "me_cli_bug6_output.txt";
+    {
+        std::ofstream out(input);
+        out << "side,price,qty\n";
+        out << "buy,10,5\n";
+        out << "bogus,10,5\n";
+        out << "sell,notanumber,3\n";
+        out << "sell,10,3\n";
+    }
+    std::string cmd = "\"" + bin.string() + "\" --orders \"" + input.string() +
+                      "\" > \"" + output.string() + "\" 2>&1";
+    int rc = std::system(cmd.c_str());
+    std::ifstream in(output);
+    std::stringstream ss;
+    ss << in.rdbuf();
+    std::string text = ss.str();
+    std::filesystem::remove(input);
+    std::filesystem::remove(output);
+    EXPECT_EQ(rc, 0);
+    EXPECT_NE(text.find("SKIP"), std::string::npos);
 }
