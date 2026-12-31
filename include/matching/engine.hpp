@@ -7,16 +7,22 @@
 
 namespace me {
 
-// Matches an incoming order against the book. Returns trades.
-// Limit orders rest if leftover qty; market orders cancel remainder.
-std::vector<Trade> match_order(OrderBook& book, const Order& incoming);
-
-// Validation
-bool valid_order(const Order& o, std::string& reason);
-
 // What to do when an incoming order would trade against a resting order
 // with the same non-zero account_id. Default Allow keeps the old behavior.
 enum class SelfTradePolicy { Allow, CancelResting, RejectIncoming };
+
+// Matches an incoming order against the book. Returns trades.
+// Limit orders rest if leftover qty; market orders cancel remainder.
+// When policy is CancelResting, resting orders with the same non-zero
+// account as the incoming order are cancelled (and their ids appended to
+// *cancelled_self) instead of trading, but only the ones the incoming
+// order actually reaches in price-time priority order.
+std::vector<Trade> match_order(OrderBook& book, const Order& incoming,
+                               SelfTradePolicy policy = SelfTradePolicy::Allow,
+                               std::vector<OrderId>* cancelled_self = nullptr);
+
+// Validation
+bool valid_order(const Order& o, std::string& reason);
 
 // High-level engine: validates, matches, logs events, manages lifecycle.
 // Each Engine owns one instrument. Use ShardedEngine for many instruments.

@@ -1,6 +1,7 @@
 #include "engine/sharded_engine.hpp"
 #include "feed/csv_feed.hpp"
 #include "matching/engine.hpp"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -27,16 +28,69 @@ int run_orders(const std::string& file) {
     me::OrderId next_id = 1;
     while (std::getline(in, line)) {
         if (line.empty()) continue;
+        // skip header lines
+        std::string trimmed = line;
+        // trim leading spaces
+        size_t b = trimmed.find_first_not_of(" \t\r\n");
+        if (b == std::string::npos) continue;
+        trimmed = trimmed.substr(b);
+        if (trimmed.rfind("side", 0) == 0) continue; // header
+
         std::stringstream ss(line);
         std::string side, price, qty, idstr;
         std::getline(ss, side, ',');
         std::getline(ss, price, ',');
         std::getline(ss, qty, ',');
         std::getline(ss, idstr, ',');
-        me::Side s = (side == "buy" || side == "BUY" || side == "B") ? me::Side::Buy : me::Side::Sell;
-        me::OrderId id = idstr.empty() ? next_id++ : static_cast<me::OrderId>(std::stoull(idstr));
-        me::Order o{id, s, me::OrderType::Limit, me::Price(std::stoll(price)),
-                    me::Quantity(std::stoll(qty)), me::Quantity(std::stoll(qty)), 0, 0};
+
+        // trim fields
+        auto trimf = [](std::string& s) {
+            size_t a = s.find_first_not_of(" \t\r\n");
+            size_t c = s.find_last_not_of(" \t\r\n");
+            if (a == std::string::npos) { s.clear(); return; }
+            s = s.substr(a, c - a + 1);
+        };
+        trimf(side); trimf(price); trimf(qty); trimf(idstr);
+
+        me::Side s;
+        std::string sl = side;
+        std::transform(sl.begin(), sl.end(), sl.begin(), [](unsigned char ch){ return static_cast<char>(std::tolower(ch)); });
+        if (sl == "buy" || sl == "b") s = me::Side::Buy;
+        else if (sl == "sell" || sl == "s") s = me::Side::Sell;
+        else { std::cerr << "SKIP bad side: " << side << "\n"; continue; }
+
+        // parse numbers safely
+        auto parse_ll = [](const std::string& t, long long& v) {
+            if (t.empty()) return false;
+            try {
+                size_t used = 0;
+                v = std::stoll(t, &used);
+                return used == t.size();
+            } catch (...) {
+                return false;
+            }
+        };
+        long long pv = 0, qv = 0;
+        if (!parse_ll(price, pv) || !parse_ll(qty, qv)) {
+            std::cerr << "SKIP bad price/qty line: " << line << "\n";
+            continue;
+        }
+        me::OrderId id = next_id;
+        if (!idstr.empty()) {
+            try {
+                size_t used = 0;
+                unsigned long long uv = std::stoull(idstr, &used);
+                if (used != idstr.size()) throw std::invalid_argument("bad");
+                id = static_cast<me::OrderId>(uv);
+            } catch (...) {
+                std::cerr << "SKIP bad id line: " << line << "\n";
+                continue;
+            }
+        } else {
+            next_id++;
+        }
+        me::Order o{id, s, me::OrderType::Limit, me::Price(static_cast<int64_t>(pv)),
+                    me::Quantity(static_cast<int64_t>(qv)), me::Quantity(static_cast<int64_t>(qv)), 0, 0};
         auto r = engine.process(o);
         print_trades(r.trades);
         if (!r.accepted) std::cerr << "REJECTED id=" << id << " " << r.reject_reason << "\n";

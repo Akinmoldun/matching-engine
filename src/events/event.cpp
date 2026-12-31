@@ -1,4 +1,5 @@
 #include "events/event.hpp"
+#include <stdexcept>
 
 namespace me {
 
@@ -14,15 +15,21 @@ void wstr2(std::vector<uint8_t>& b, std::string_view s){
     for(char c: s) b.push_back((uint8_t)c);
 }
 uint64_t ru64(const std::vector<uint8_t>& b, size_t& off){
+    if (off + 8 > b.size()) throw std::runtime_error("truncated event data");
     uint64_t v=0; for(size_t i=0;i<8;i++) v |= (uint64_t)b[off+i]<<(i*8); off+=8; return v;
 }
 int64_t ri64(const std::vector<uint8_t>& b, size_t& off){ return (int64_t)ru64(b,off); }
-uint8_t ru8(const std::vector<uint8_t>& b, size_t& off){ return b[off++]; }
+uint8_t ru8(const std::vector<uint8_t>& b, size_t& off){
+    if (off + 1 > b.size()) throw std::runtime_error("truncated event data");
+    return b[off++];
+}
 uint32_t ru32(const std::vector<uint8_t>& b, size_t& off){
+    if (off + 4 > b.size()) throw std::runtime_error("truncated event data");
     uint32_t v=0; for(size_t i=0;i<4;i++) v |= (uint32_t)b[off+i]<<(i*8); off+=4; return v;
 }
 std::string rstr(const std::vector<uint8_t>& b, size_t& off){
     uint32_t n = ru32(b,off);
+    if (off + n > b.size()) throw std::runtime_error("truncated event data");
     std::string s(b.begin()+static_cast<std::ptrdiff_t>(off),
                   b.begin()+static_cast<std::ptrdiff_t>(off+n));
     off += n;
