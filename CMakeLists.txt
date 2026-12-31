@@ -38,6 +38,7 @@ FetchContent_MakeAvailable(benchmark)
 enable_testing()
 
 add_library(matching_engine
+    src/cli.cpp
     src/money/money.cpp
     src/order/order.cpp
     src/book/price_level.cpp
