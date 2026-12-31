@@ -1,23 +1,485 @@
-I2luY2x1ZGUgIm1vbmV5L21vbmV5LmhwcCIKI2luY2x1ZGUgIm9yZGVyL29yZGVyLmhwcCIKI2luY2x1ZGUgImJvb2svb3JkZXJfYm9vay5ocHAiCiNpbmNsdWRlICJtYXRjaGluZy9lbmdpbmUuaHBwIgojaW5jbHVkZSAiZXZlbnRzL2xvZy5ocHAiCiNpbmNsdWRlICJldmVudHMvZXZlbnQuaHBwIgojaW5jbHVkZSAiZW5naW5lL3NoYXJkZWRfZW5naW5lLmhwcCIKI2luY2x1ZGUgImZlZWQvY3N2X2ZlZWQuaHBwIgoKI2luY2x1ZGUgPGd0ZXN0L2d0ZXN0Lmg+CiNpbmNsdWRlIDx0aHJlYWQ+CiNpbmNsdWRlIDx2ZWN0b3I+CiNpbmNsdWRlIDxzc3RyZWFtPgojaW5jbHVkZSA8YXRvbWljPgoKdXNpbmcgbmFtZXNwYWNlIG1lOwoKLy8gLS0tLSBTdG9wIG9yZGVycyAtLS0tCm5hbWVzcGFjZSB7Ck9yZGVyIG1ha2Vfc3RvcChPcmRlcklkIGlkLCBTaWRlIHNpZGUsIE9yZGVyVHlwZSB0eXBlLCBpbnQ2NF90IHByaWNlLCBpbnQ2NF90IHF0eSwKICAgICAgICAgICAgICAgIGludDY0X3Qgc3RvcF9wcmljZSkgewogICAgcmV0dXJuIE9yZGVye2lkLCBzaWRlLCB0eXBlLCBQcmljZShwcmljZSksIFF1YW50aXR5KHF0eSksIFF1YW50aXR5KHF0eSksIDAsIDAsCiAgICAgICAgICAgICAgICAgUHJpY2Uoc3RvcF9wcmljZSl9Owp9CnNpemVfdCBjb3VudF9ldmVudHMoY29uc3QgRW5naW5lJiBlLCBFdmVudFR5cGUgdHlwZSkgewogICAgc2l6ZV90IG4gPSAwOwogICAgZm9yIChjb25zdCBhdXRvJiBldiA6IGUubG9nKCkuZXZlbnRzKCkpCiAgICAgICAgaWYgKGV2LnR5cGUgPT0gdHlwZSkgKytuOwogICAgcmV0dXJuIG47Cn0KfSAvLyBuYW1lc3BhY2UKClRFU1QoU3RvcFRlc3QsIEJ1eVN0b3BUcmlnZ2Vyc09uVHJhZGVBdE9yQWJvdmUpIHsKICAgIEVuZ2luZSBlOwogICAgZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSg1KSwgUXVhbnRpdHkoNSksIDAsIDB9KTsKICAgIGF1dG8gc3RvcCA9IGUucHJvY2VzcyhtYWtlX3N0b3AoMiwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3AsIDAsIDMsIDEwMDUpKTsKICAgIEVYUEVDVF9UUlVFKHN0b3AuYWNjZXB0ZWQpOwogICAgRVhQRUNUX1RSVUUoc3RvcC50cmFkZXMuZW1wdHkoKSk7CiAgICBFWFBFQ1RfRVEoZS5zdG9wX29yZGVyX2NvdW50KCksIDF1KTsKICAgIEVYUEVDVF9GQUxTRShlLmJvb2soKS5oYXNfb3JkZXIoMikpOyAvLyBzdG9wIHdhaXRzIG91dHNpZGUgdGhlIGJvb2sKCiAgICBhdXRvIHIgPSBlLnByb2Nlc3MoT3JkZXJ7MywgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDA1KSwgUXVhbnRpdHkoMiksIFF1YW50aXR5KDIpLCAwLCAwfSk7CiAgICBFWFBFQ1RfVFJVRShyLmFjY2VwdGVkKTsKICAgIEFTU0VSVF9FUShyLnRyYWRlcy5zaXplKCksIDJ1KTsKICAgIEVYUEVDVF9FUShyLnRyYWRlc1swXS5xdHkudmFsdWUsIDIpOwogICAgRVhQRUNUX0VRKHIudHJhZGVzWzFdLnF0eS52YWx1ZSwgMyk7CiAgICBFWFBFQ1RfRVEoZS5zdG9wX29yZGVyX2NvdW50KCksIDB1KTsKICAgIEVYUEVDVF9FUShjb3VudF9ldmVudHMoZSwgRXZlbnRUeXBlOjpTdG9wVHJpZ2dlcmVkKSwgMXUpOwogICAgRVhQRUNUX0ZBTFNFKGUuYm9vaygpLmJlc3RfYXNrKCkuaGFzX3ZhbHVlKCkpOyAvLyA1IHF0eSBjb25zdW1lZDogMiArIDMKfQoKVEVTVChTdG9wVGVzdCwgU2VsbFN0b3BUcmlnZ2Vyc09uVHJhZGVBdE9yQmVsb3cpIHsKICAgIEVuZ2luZSBlOwogICAgZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoOTkwKSwgUXVhbnRpdHkoNSksIFF1YW50aXR5KDUpLCAwLCAwfSk7CiAgICBlLnByb2Nlc3MobWFrZV9zdG9wKDIsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6U3RvcCwgMCwgMiwgOTkwKSk7CiAgICBhdXRvIHIgPSBlLnByb2Nlc3MoT3JkZXJ7MywgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoOTkwKSwgUXVhbnRpdHkoMSksIFF1YW50aXR5KDEpLCAwLCAwfSk7CiAgICBBU1NFUlRfRVEoci50cmFkZXMuc2l6ZSgpLCAydSk7IC8vIDEgZnJvbSB0aGUgaW5jb21pbmcgc2VsbCwgMiBmcm9tIHRoZSB0cmlnZ2VyZWQgc3RvcAogICAgRVhQRUNUX0VRKHIudHJhZGVzWzBdLnF0eS52YWx1ZSwgMSk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXNbMV0ucXR5LnZhbHVlLCAy
-KTsKICAgIEVYUEVDVF9FUShlLnN0b3Bfb3JkZXJfY291bnQoKSwgMHUpOwogICAgQVNTRVJUX1RSVUUoZS5ib29rKCkuYmVzdF9iaWQoKS5oYXNfdmFsdWUoKSk7CiAgICBFWFBFQ1RfRVEoZS5ib29rKCkuYmVzdF9iaWQoKS0+dmFsdWUsIDk5MCk7CiAgICBFWFBFQ1RfRVEoZS5ib29rKCkuYmlkcy5hdChQcmljZSg5OTApKS50b3RhbF9xdHkudmFsdWUsIDIpOyAvLyA1IC0gMSAtIDIKfQoKVEVTVChTdG9wVGVzdCwgQnV5U3RvcFN0YXlzVW50cmlnZ2VyZWRCZWxvd1N0b3BQcmljZSkgewogICAgRW5naW5lIGU7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgMH0pOwogICAgZS5wcm9jZXNzKG1ha2Vfc3RvcCgyLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6U3RvcCwgMCwgMSwgMTAxMCkpOwogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezMsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDEpLCBRdWFudGl0eSgxKSwgMCwgMH0pOwogICAgRVhQRUNUX0VRKHIudHJhZGVzLnNpemUoKSwgMXUpOwogICAgRVhQRUNUX0VRKGUuc3RvcF9vcmRlcl9jb3VudCgpLCAxdSk7IC8vIHRyYWRlIHdhcyBhdCAxMDAwLCBzdG9wIGlzIDEwMTAKfQoKVEVTVChTdG9wVGVzdCwgU3RvcExpbWl0UmVzdHNXaGVuTm90Q3Jvc3NpbmcpIHsKICAgIEVuZ2luZSBlOwogICAg
-ZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSg1KSwgUXVhbnRpdHkoNSksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhtYWtlX3N0b3AoMiwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3BMaW1pdCwgMTAwNCwgNCwgMTAwNSkpOwogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezMsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwNSksIFF1YW50aXR5KDEpLCBRdWFudGl0eSgxKSwgMCwgMH0pOwogICAgRVhQRUNUX0VRKHIudHJhZGVzLnNpemUoKSwgMXUpOyAvLyB0cmFkZSBhdCAxMDA1IHRyaWdnZXJzIHRoZSBzdG9wLWxpbWl0CiAgICBFWFBFQ1RfRVEoZS5zdG9wX29yZGVyX2NvdW50KCksIDB1KTsKICAgIEFTU0VSVF9UUlVFKGUuYm9vaygpLmJlc3RfYmlkKCkuaGFzX3ZhbHVlKCkpOwogICAgRVhQRUNUX0VRKGUuYm9vaygpLmJlc3RfYmlkKCktPnZhbHVlLCAxMDA0KTsKICAgIEVYUEVDVF9FUShlLmJvb2soKS5iaWRzLmF0KFByaWNlKDEwMDQpKS50b3RhbF9xdHkudmFsdWUsIDQpOwp9CgpURVNUKFN0b3BUZXN0LCBDYW5jZWxTdG9wT3JkZXIpIHsKICAgIEVuZ2luZSBlOwogICAgZS5wcm9jZXNzKG1ha2Vfc3RvcCgxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6U3RvcCwgMCwgNSwgMTAwMCkpOwogICAgRVhQRUNUX1RSVUUoZS5oYXNfb3JkZXIoMSkpOwogICAgRVhQRUNUX1RSVUUoZS5jYW5jZWwoMSkpOwogICAg
-RVhQRUNUX0VRKGUuc3RvcF9vcmRlcl9jb3VudCgpLCAwdSk7CiAgICBFWFBFQ1RfRkFMU0UoZS5jYW5jZWwoMSkpOwp9CgpURVNUKFN0b3BUZXN0LCBJbnZhbGlkU3RvcFByaWNlUmVqZWN0ZWQpIHsKICAgIEVuZ2luZSBlOwogICAgYXV0byByID0gZS5wcm9jZXNzKG1ha2Vfc3RvcCgxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6U3RvcCwgMCwgNSwgMCkpOwogICAgRVhQRUNUX0ZBTFNFKHIuYWNjZXB0ZWQpOwogICAgRVhQRUNUX0VRKHIucmVqZWN0X3JlYXNvbiwgInplcm8gb3IgbmVnYXRpdmUgc3RvcCBwcmljZSIpOwp9CgpURVNUKFN0b3BUZXN0LCBEdXBsaWNhdGVTdG9wSWRSZWplY3RlZCkgewogICAgRW5naW5lIGU7CiAgICBlLnByb2Nlc3MobWFrZV9zdG9wKDEsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpTdG9wLCAwLCA1LCAxMDAwKSk7CiAgICBhdXRvIHIgPSBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDAwKSwgUXVhbnRpdHkoNSksIFF1YW50aXR5KDUpLCAwLCAwfSk7CiAgICBFWFBFQ1RfRkFMU0Uoci5hY2NlcHRlZCk7CiAgICBFWFBFQ1RfRVEoci5yZWplY3RfcmVhc29uLCAiZHVwbGljYXRlIG9yZGVyIGlkIik7Cn0KClRFU1QoU3RvcFRlc3QsIFJlcGxheUFmdGVyU3RvcFRyaWdnZXIpIHsKICAgIEVuZ2luZSBlOwogICAgZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSg1
-KSwgUXVhbnRpdHkoNSksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhtYWtlX3N0b3AoMiwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3AsIDAsIDMsIDEwMDUpKTsKICAgIGUucHJvY2VzcyhPcmRlcnszLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSgyKSwgUXVhbnRpdHkoMiksIDAsIDB9KTsKICAgIGF1dG8gYm9vazIgPSBlLmxvZygpLnJlcGxheSgpOwogICAgRVhQRUNUX0VRKGJvb2syLm9yZGVyX2luZGV4LnNpemUoKSwgZS5ib29rKCkub3JkZXJfaW5kZXguc2l6ZSgpKTsKICAgIEVYUEVDVF9FUShib29rMi5iZXN0X2JpZCgpLCBlLmJvb2soKS5iZXN0X2JpZCgpKTsKICAgIEVYUEVDVF9FUShib29rMi5iZXN0X2FzaygpLCBlLmJvb2soKS5iZXN0X2FzaygpKTsKfQoKVEVTVChTdG9wVGVzdCwgU2VyaWFsaXplUm91bmRUcmlwV2l0aFN0b3BFdmVudHMpIHsKICAgIEVuZ2luZSBlOwogICAgZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSg1KSwgUXVhbnRpdHkoNSksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhtYWtlX3N0b3AoMiwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3AsIDAsIDMsIDEwMDUpKTsKICAgIGUucHJvY2VzcyhPcmRlcnszLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDUpLCBRdWFudGl0eSgyKSwgUXVhbnRpdHkoMiksIDAsIDB9KTsKICAgIGF1dG8g
-ZGF0YSA9IGUubG9nKCkuc2VyaWFsaXplKCk7CiAgICBhdXRvIGxvZzIgPSBFdmVudExvZzo6ZGVzZXJpYWxpemUoZGF0YSk7CiAgICBFWFBFQ1RfRVEobG9nMi5zaXplKCksIGUubG9nKCkuc2l6ZSgpKTsKICAgIGF1dG8gYjEgPSBlLmxvZygpLnJlcGxheSgpOwogICAgYXV0byBiMiA9IGxvZzIucmVwbGF5KCk7CiAgICBFWFBFQ1RfRVEoYjEuYmVzdF9iaWQoKSwgYjIuYmVzdF9iaWQoKSk7CiAgICBFWFBFQ1RfRVEoYjEuYmVzdF9hc2soKSwgYjIuYmVzdF9hc2soKSk7CiAgICBFWFBFQ1RfRVEoYjEub3JkZXJfaW5kZXguc2l6ZSgpLCBiMi5vcmRlcl9pbmRleC5zaXplKCkpOwp9CgovLyAtLS0tIE11bHRpLWluc3RydW1lbnQgc2hhcmRpbmcgLS0tLQpuYW1lc3BhY2UgewpPcmRlciBtYWtlX3N5bWJvbF9vcmRlcihPcmRlcklkIGlkLCBTaWRlIHNpZGUsIE9yZGVyVHlwZSB0eXBlLCBpbnQ2NF90IHByaWNlLCBpbnQ2NF90IHF0eSwKICAgICAgICAgICAgICAgICAgICAgICAgY29uc3Qgc3RkOjpzdHJpbmcmIHN5bWJvbCwgaW50NjRfdCBzdG9wX3ByaWNlID0gMCkgewogICAgcmV0dXJuIE9yZGVye2lkLCBzaWRlLCB0eXBlLCBQcmljZShwcmljZSksIFF1YW50aXR5KHF0eSksIFF1YW50aXR5KHF0eSksIDAsIDAsCiAgICAgICAgICAgICAgICAgUHJpY2Uoc3RvcF9wcmljZSksIHN5bWJvbH07Cn0KfSAvLyBuYW1lc3BhY2UKClRFU1QoU2hhcmRlZFRlc3QsIFN5bWJvbHNBcmVJc29sYXRlZCkgewogICAgU2hhcmRlZEVuZ2luZSByb3V0ZXI7CiAgICByb3V0ZXIuc3VibWl0KG1ha2Vfc3ltYm9sX29yZGVyKDEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIDEwMDAsIDUsICJBQVBMIikpOwogICAgYXV0byByID0gcm91dGVyLnN1Ym1pdChtYWtlX3N5bWJvbF9vcmRlcigxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIDEwMDAsIDUsICJNU0ZUIikpOwogICAgRVhQRUNUX1RSVUUoci50cmFkZXMuZW1wdHkoKSk7IC8vIGRpZmZlcmVudCBib29rcywgbm8gY3Jvc3MKICAgIEVYUEVDVF9FUShyb3V0ZXIuaW5zdHJ1bWVudF9jb3VudCgpLCAydSk7CiAgICBBU1NFUlRfVFJVRShyb3V0ZXIuYmVzdF9hc2soIkFBUEwiKS5oYXNfdmFsdWUoKSk7CiAgICBFWFBFQ1RfRVEocm91dGVyLmJlc3RfYXNrKCJBQVBMIiktPnZhbHVlLCAxMDAwKTsKICAgIEFTU0VSVF9UUlVFKHJvdXRlci5iZXN0X2JpZCgiTVNGVCIpLmhhc192YWx1ZSgpKTsKICAgIEVYUEVDVF9FUShyb3V0ZXIuYmVzdF9iaWQoIk1TRlQiKS0+dmFsdWUsIDEwMDApOwogICAgRVhQRUNUX0ZBTFNFKHJvdXRlci5iZXN0X2JpZCgiQUFQTCIpLmhhc192YWx1ZSgpKTsKICAgIEVYUEVDVF9GQUxTRShyb3V0ZXIuYmVzdF9iaWQoIlVOS05PV04iKS5oYXNfdmFsdWUoKSk7Cn0KClRFU1QoU2hhcmRlZFRlc3QsIFNhbWVTeW1ib2xNYXRjaGVzKSB7CiAgICBTaGFyZGVkRW5naW5lIHJvdXRlcjsKICAgIHJvdXRlci5zdWJtaXQobWFrZV9zeW1ib2xfb3JkZXIoMSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgMTAwMCwgNSwgIkFBUEwiKSk7CiAgICBhdXRvIHIgPSByb3V0ZXIuc3VibWl0KG1ha2Vfc3ltYm9sX29yZGVyKDIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgMTAwMCwgNSwgIkFBUEwiKSk7CiAgICBBU1NFUlRfRVEoci50cmFkZXMuc2l6ZSgpLCAxdSk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXNbMF0uc3ltYm9sLCAiQUFQTCIpOwogICAgRVhQRUNUX0VRKHIudHJhZGVzWzBdLnF0eS52YWx1ZSwgNSk7Cn0KClRFU1QoU2hhcmRlZFRlc3QsIFN0b3BPcmRlcnNXb3JrUGVyU3ltYm9sKSB7CiAgICBTaGFyZGVkRW5naW5lIHJvdXRlcjsKICAgIHJvdXRlci5zdWJtaXQobWFrZV9zeW1ib2xfb3JkZXIoMSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgMTAwNSwgNSwgIkFBUEwiKSk7CiAgICByb3V0ZXIuc3VibWl0KG1ha2Vfc3ltYm9sX29yZGVyKDIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpTdG9wLCAwLCAzLCAiQUFQTCIsIDEwMDUpKTsKICAgIHJvdXRlci5zdWJtaXQobWFrZV9zeW1ib2xfb3JkZXIoMywgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCAxMDA1LCAyLCAiQUFQTCIpKTsKICAgIC8vIDIgKyAzID0gNSwgc28gQUFQTCBhc2sgaXMgZ29uZTsgTVNGVCBib29rIGlzIGluZGVwZW5kZW50CiAgICBFWFBFQ1RfRkFMU0Uocm91dGVyLmJlc3RfYXNrKCJBQVBMIikuaGFzX3ZhbHVlKCkpOwogICAgRVhQRUNUX1RSVUUocm91dGVyLnN1Ym1pdChtYWtlX3N5bWJvbF9vcmRlcigxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIDUwMCwgMSwgIk1TRlQiKSkuYWNjZXB0ZWQpOwogICAgQVNTRVJUX1RSVUUocm91dGVyLmJlc3RfYmlkKCJNU0ZUIikuaGFzX3ZhbHVlKCkpOwogICAgRVhQRUNUX0VRKHJvdXRlci5iZXN0X2JpZCgiTVNGVCIpLT52YWx1ZSwgNTAwKTsKfQoKVEVTVChTaGFyZGVkVGVzdCwgQ29uY3VycmVudFN1Ym1pc3Npb25zQWNyb3NzU3ltYm9scykgewogICAgU2hhcmRlZEVuZ2luZSByb3V0ZXI7CiAgICBjb25zdCBpbnQgcGVyX3N5bWJvbCA9IDEwMDsKICAgIGNvbnN0IHN0ZDo6dmVjdG9yPHN0ZDo6c3RyaW5nPiBzeW1zID0geyJBQVBMIiwgIk1TRlQiLCAiR09PRyJ9OwogICAgc3RkOjp2ZWN0b3I8c3RkOjp0aHJlYWQ+IHRocmVhZHM7CiAgICBzdGQ6OmF0b21pYzxpbnQ+IHRyYWRlX2NvdW50ezB9OwogICAgZm9yIChjb25zdCBhdXRvJiBzeW0gOiBzeW1zKSB7CiAgICAgICAgdGhyZWFkcy5lbXBsYWNlX2JhY2soWyZyb3V0ZXIsICZzeW0sICZ0cmFkZV9jb3VudCwgcGVyX3N5bWJvbF0oKSB7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcGVyX3N5bWJvbDsgaSsrKQogICAgICAgICAgICAgICAgcm91dGVyLnN1Ym1pdChtYWtlX3N5bWJvbF9vcmRlcihzdGF0aWNfY2FzdDxPcmRlcklkPihpICsgMSksIFNpZGU6OlNlbGwsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIE9yZGVyVHlwZTo6TGltaXQs
-IDEwMDAsIDEsIHN5bSkpOwogICAgICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IHBlcl9zeW1ib2w7IGkrKykgewogICAgICAgICAgICAgICAgYXV0byByID0gcm91dGVyLnN1Ym1pdChtYWtlX3N5bWJvbF9vcmRlcihzdGF0aWNfY2FzdDxPcmRlcklkPigxMDAwICsgaSArIDEpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIDEwMDAsIDEsIHN5bSkpOwogICAgICAgICAgICAgICAgdHJhZGVfY291bnQgKz0gc3RhdGljX2Nhc3Q8aW50PihyLnRyYWRlcy5zaXplKCkpOwogICAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICB9CiAgICBmb3IgKGF1dG8mIHQgOiB0aHJlYWRzKSB0LmpvaW4oKTsKICAgIEVYUEVDVF9FUShyb3V0ZXIuaW5zdHJ1bWVudF9jb3VudCgpLCBzeW1zLnNpemUoKSk7CiAgICBFWFBFQ1RfRVEodHJhZGVfY291bnQubG9hZCgpLCBwZXJfc3ltYm9sICogc3RhdGljX2Nhc3Q8aW50PihzeW1zLnNpemUoKSkpOwp9CgovLyAtLS0tIE1hcmtldC1kYXRhIGZlZWQgLS0tLQpURVNUKEZlZWRUZXN0LCBQYXJzZXNBbGxGaWVsZHMpIHsKICAgIHN0ZDo6aXN0cmluZ3N0cmVhbSBpbigiQUFQTCxidXksc3RvcGxpbWl0LDEwMDUsMTAsMTAxMCw3N1xuIik7CiAgICBDc3ZGZWVkIGZlZWQoaW4pOwogICAgT3JkZXIgbzsKICAgIEFTU0VSVF9UUlVFKGZlZWQubmV4dChvKSk7CiAgICBFWFBFQ1RfRVEoby5zeW1ib2wsICJBQVBMIik7CiAgICBFWFBFQ1RfRVEoby5zaWRlLCBTaWRlOjpCdXkpOwogICAgRVhQRUNUX0VRKG8udHlwZSwgT3JkZXJUeXBlOjpTdG9wTGltaXQpOwogICAgRVhQRUNUX0VRKG8ucHJpY2UudmFsdWUsIDEwMDUpOwogICAgRVhQRUNUX0VRKG8ucXR5LnZhbHVlLCAxMCk7CiAgICBFWFBFQ1RfRVEoby5zdG9wX3ByaWNlLnZhbHVlLCAxMDEwKTsKICAgIEVYUEVDVF9FUShvLmlkLCA3N3UpOwogICAgRVhQRUNUX0ZBTFNFKGZlZWQubmV4dChvKSk7Cn0KClRFU1QoRmVlZFRlc3QsIFNraXBzSGVhZGVyQ29tbWVudHNBbmRCYWRMaW5lcykgewogICAgc3RkOjppc3RyaW5nc3RyZWFtIGluKAogICAgICAgICJzeW1ib2wsc2lkZSx0eXBlLHByaWNlLHF0eSxzdG9wX3ByaWNlLGlkXG4iCiAgICAgICAgIiMgY29tbWVudFxuIgogICAgICAgICJcbiIKICAgICAgICAiYmFkLGxpbmVcbiIKICAgICAgICAiTVNGVCxzZWxsLGxpbWl0LDUwMCw0LCw5XG4iKTsKICAgIENzdkZlZWQgZmVlZChpbik7CiAgICBPcmRlciBvOwogICAgQVNTRVJUX1RSVUUoZmVlZC5uZXh0KG8pKTsKICAgIEVYUEVDVF9FUShvLnN5bWJvbCwgIk1TRlQiKTsKICAgIEVYUEVDVF9FUShvLmlkLCA5dSk7CiAgICBFWFBFQ1RfRVEoZmVlZC5za2lwcGVkKCksIDF1KTsKICAgIEVYUEVDVF9GQUxTRShmZWVkLmxhc3RfZXJyb3IoKS5lbXB0eSgpKTsKCiAgICBzdGQ6OmlzdHJpbmdzdHJlYW0gYXV0b19pZHMoIkFBUEwsYnV5LG1hcmtldCwwLDNcbkFB
-UEwsYnV5LGxpbWl0LDEwMCwyXG4iKTsKICAgIENzdkZlZWQgZmVlZDIoYXV0b19pZHMpOwogICAgQVNTRVJUX1RSVUUoZmVlZDIubmV4dChvKSk7CiAgICBFWFBFQ1RfRVEoby50eXBlLCBPcmRlclR5cGU6Ok1hcmtldCk7CiAgICBFWFBFQ1RfRVEoby5pZCwgMXUpOwogICAgQVNTRVJUX1RSVUUoZmVlZDIubmV4dChvKSk7CiAgICBFWFBFQ1RfRVEoby5pZCwgMnUpOwp9CgpURVNUKEZlZWRUZXN0LCBSb3V0ZXNGZWVkVG9TaGFyZGVkRW5naW5lKSB7CiAgICBzdGQ6OmlzdHJpbmdzdHJlYW0gaW4oCiAgICAgICAgIkFBUEwsc2VsbCxsaW1pdCwxMDAwLDEwLCwxXG4iCiAgICAgICAgIk1TRlQsc2VsbCxsaW1pdCw1MDAsNCwsMlxuIgogICAgICAgICJBQVBMLGJ1eSxsaW1pdCwxMDAwLDYsLDNcbiIKICAgICAgICAiTVNGVCxidXksbGltaXQsNDk1LDIsLDRcbiIKICAgICAgICAiTVNGVCxidXksc3RvcCwwLDIsNDkwLDVcbiIKICAgICAgICAiTVNGVCxzZWxsLGxpbWl0LDQ5NSwyLCw2XG4iKTsKICAgIENzdkZlZWQgZmVlZChpbik7CiAgICBTaGFyZGVkRW5naW5lIHJvdXRlcjsKICAgIE9yZGVyIG87CiAgICBzaXplX3QgdHJhZGVfcXR5ID0gMDsKICAgIHdoaWxlIChmZWVkLm5leHQobykpIHsKICAgICAgICBhdXRvIHIgPSByb3V0ZXIuc3VibWl0KG8pOwogICAgICAgIGZvciAoY29uc3QgYXV0byYgdCA6IHIudHJhZGVzKSB0cmFkZV9xdHkgKz0gc3RhdGljX2Nhc3Q8c2l6ZV90Pih0LnF0eS52YWx1ZSk7CiAgICB9CiAg
-ICBFWFBFQ1RfRVEodHJhZGVfcXR5LCAxMHUpOyAvLyA2IEFBUEwgKyAyIE1TRlQgbGltaXQgKyAyIE1TRlQgc3RvcAogICAgRVhQRUNUX0VRKHJvdXRlci5pbnN0cnVtZW50X2NvdW50KCksIDJ1KTsKICAgIEFTU0VSVF9UUlVFKHJvdXRlci5iZXN0X2FzaygiQUFQTCIpLmhhc192YWx1ZSgpKTsKICAgIEVYUEVDVF9FUShyb3V0ZXIuYmVzdF9hc2soIkFBUEwiKS0+dmFsdWUsIDEwMDApOwp9CgovLyAtLS0tIFN5bWJvbCBsaW1pdCAtLS0tClRFU1QoU3ltYm9sVGVzdCwgUmVqZWN0c0xvbmdTeW1ib2wpIHsKICAgIEVYUEVDVF9FUShzaXplb2YoU3ltYm9sKSwgc3RhdGljX2Nhc3Q8c2l6ZV90PigxNikpOwogICAgRVhQRUNUX0VRKFN5bWJvbCgiQUJDREVGR0hJSktMTU5PUCIpLnNpemUoKSwgc3RhdGljX2Nhc3Q8c2l6ZV90PigxNikpOwogICAgRVhQRUNUX1RIUk9XKCh2b2lkKVN5bWJvbCgiQUJDREVGR0hJSktMTU5PUFEiKSwgc3RkOjppbnZhbGlkX2FyZ3VtZW50KTsKICAgIE9yZGVyIG87CiAgICBFWFBFQ1RfVEhST1coby5zeW1ib2wgPSBzdGQ6OnN0cmluZygxNywgJ1gnKSwgc3RkOjppbnZhbGlkX2FyZ3VtZW50KTsKICAgIEVYUEVDVF9FUShvLnN5bWJvbCwgIkRFRkFVTFQiKTsKfQoKVEVTVChTeW1ib2xUZXN0LCBDc3ZGZWVkU2tpcHNMb25nU3ltYm9sTGluZXMpIHsKICAgIHN0ZDo6aXN0cmluZ3N0cmVhbSBpbigKICAgICAgICAiQUJDREVGR0hJSktMTU5PUFEsYnV5LGxpbWl0LDEwMCwxXG4iCiAgICAgICAg
-IkFCQ0RFRkdISUpLTE1OT1BSLGJ1eSxsaW1pdCwxMDAsMVxuIgogICAgICAgICJBQVBMLGJ1eSxsaW1pdCwxMDAsMiwsNVxuIik7CiAgICBDc3ZGZWVkIGZlZWQoaW4pOwogICAgT3JkZXIgbzsKICAgIEFTU0VSVF9UUlVFKGZlZWQubmV4dChvKSk7CiAgICBFWFBFQ1RfRVEoby5zeW1ib2wsICJBQVBMIik7CiAgICBFWFBFQ1RfRVEoby5pZCwgNXUpOwogICAgRVhQRUNUX0VRKGZlZWQuc2tpcHBlZCgpLCAydSk7CiAgICBFWFBFQ1RfTkUoZmVlZC5sYXN0X2Vycm9yKCkuZmluZCgibG9uZ2VyIHRoYW4gMTYiKSwgc3RkOjpzdHJpbmc6Om5wb3MpOwogICAgRVhQRUNUX0ZBTFNFKGZlZWQubmV4dChvKSk7Cn0KClRFU1QoU2hhcmRlZFRlc3QsIExvbmdTeW1ib2xzQ2Fubm90Q29sbGlkZUludG9PbmVTaGFyZCkgewogICAgU2hhcmRlZEVuZ2luZSByb3V0ZXI7CiAgICAvLyBTYW1lIDE2LWJ5dGUgcHJlZml4LCBkaWZmZXJlbnQgMTd0aCBieXRlOiBib3RoIG11c3QgYmUgcmVqZWN0ZWQsIG5vdCBtZXJnZWQuCiAgICBjb25zdCBzdGQ6OnN0cmluZyBhID0gIkFCQ0RFRkdISUpLTE1OT1AxIjsKICAgIGNvbnN0IHN0ZDo6c3RyaW5nIGIgPSAiQUJDREVGR0hJSktMTU5PUDIiOwogICAgRVhQRUNUX1RIUk9XKCh2b2lkKVN5bWJvbChhKSwgc3RkOjppbnZhbGlkX2FyZ3VtZW50KTsKICAgIEVYUEVDVF9USFJPVygodm9pZClTeW1ib2woYiksIHN0ZDo6aW52YWxpZF9hcmd1bWVudCk7CiAgICBFWFBFQ1RfVEhST1cocm91dGVyLnN1
-Ym1pdChtYWtlX3N5bWJvbF9vcmRlcigxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIDEwMCwgMSwgYSkpLAogICAgICAgICAgICAgICAgIHN0ZDo6aW52YWxpZF9hcmd1bWVudCk7CiAgICBFWFBFQ1RfVEhST1cocm91dGVyLnN1Ym1pdChtYWtlX3N5bWJvbF9vcmRlcigyLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIDEwMCwgMSwgYikpLAogICAgICAgICAgICAgICAgIHN0ZDo6aW52YWxpZF9hcmd1bWVudCk7CiAgICBFWFBFQ1RfVEhST1cocm91dGVyLmJlc3RfYmlkKGEpLCBzdGQ6OmludmFsaWRfYXJndW1lbnQpOwogICAgRVhQRUNUX1RIUk9XKHJvdXRlci5iZXN0X2FzayhiKSwgc3RkOjppbnZhbGlkX2FyZ3VtZW50KTsKICAgIEVYUEVDVF9FUShyb3V0ZXIuaW5zdHJ1bWVudF9jb3VudCgpLCAwdSk7CiAgICAvLyBUaGUgMTYtYnl0ZSBuYW1lIGlzIGEgc2VwYXJhdGUgdmFsaWQgaW5zdHJ1bWVudC4KICAgIHJvdXRlci5zdWJtaXQobWFrZV9zeW1ib2xfb3JkZXIoMywgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCAxMDAsIDEsICJBQkNERUZHSElKS0xNTk9QIikpOwogICAgRVhQRUNUX0VRKHJvdXRlci5pbnN0cnVtZW50X2NvdW50KCksIDF1KTsKICAgIEVYUEVDVF9UUlVFKHJvdXRlci5iZXN0X2JpZCgiQUJDREVGR0hJSktMTU5PUCIpLmhhc192YWx1ZSgpKTsKfQoKLy8gLS0tLSBRdW90ZSB0cmlnZ2Vycywgc3RvcCByZXBsYWNlLCBjb21wYWN0aW9uIGFuZCBzZWxmLXRyYWRlIHByZXZl
-bnRpb24gLS0tLQpURVNUKFN0b3BUZXN0LCBCdXlTdG9wVHJpZ2dlcnNPbkFza1F1b3RlUmlzZSkgewogICAgRW5naW5lIGU7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDEpLCBRdWFudGl0eSgxKSwgMCwgMH0pOwogICAgZS5wcm9jZXNzKE9yZGVyezIsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMTApLCBRdWFudGl0eSg1KSwgUXVhbnRpdHkoNSksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhtYWtlX3N0b3AoMywgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3AsIDAsIDIsIDEwMDUpKTsKICAgIEVYUEVDVF9FUShlLnN0b3Bfb3JkZXJfY291bnQoKSwgMXUpOwoKICAgIC8vIFRyYWRlIGF0IDEwMDAgZG9lcyBub3QgdG91Y2ggdGhlIHN0b3AsIGJ1dCBpdCByZW1vdmVzIHRoZSBiZXN0IGFzaywKICAgIC8vIHNvIHRoZSBuZXcgYmVzdCBhc2sgKDEwMTApIGlzIGF0IG9yIGFib3ZlIHRoZSBzdG9wICgxMDA1KS4KICAgIGF1dG8gciA9IGUucHJvY2VzcyhPcmRlcns0LCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSgxKSwgUXVhbnRpdHkoMSksIDAsIDB9KTsKICAgIEFTU0VSVF9FUShyLnRyYWRlcy5zaXplKCksIDJ1KTsKICAgIEVYUEVDVF9FUShyLnRyYWRlc1swXS5wcmljZS52YWx1ZSwgMTAwMCk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXNbMV0ucHJpY2UudmFs
-dWUsIDEwMTApOwogICAgRVhQRUNUX0VRKHIudHJhZGVzWzFdLnF0eS52YWx1ZSwgMik7CiAgICBFWFBFQ1RfRVEoZS5zdG9wX29yZGVyX2NvdW50KCksIDB1KTsKfQoKVEVTVChTdG9wVGVzdCwgU2VsbFN0b3BUcmlnZ2Vyc09uQmlkUXVvdGVGYWxsKSB7CiAgICBFbmdpbmUgZTsKICAgIGUucHJvY2VzcyhPcmRlcnsxLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSgxKSwgUXVhbnRpdHkoMSksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhPcmRlcnsyLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDk5MCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgMH0pOwogICAgZS5wcm9jZXNzKG1ha2Vfc3RvcCgzLCBTaWRlOjpTZWxsLCBPcmRlclR5cGU6OlN0b3AsIDAsIDIsIDk5NSkpOwogICAgRVhQRUNUX0VRKGUuc3RvcF9vcmRlcl9jb3VudCgpLCAxdSk7CgogICAgLy8gVHJhZGUgYXQgMTAwMCBkb2VzIG5vdCB0b3VjaCB0aGUgc2VsbCBzdG9wLCBidXQgaXQgcmVtb3ZlcyB0aGUgYmVzdCBiaWQsCiAgICAvLyBzbyB0aGUgbmV3IGJlc3QgYmlkICg5OTApIGlzIGF0IG9yIGJlbG93IHRoZSBzdG9wICg5OTUpLgogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezQsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSgxKSwgUXVhbnRpdHkoMSksIDAsIDB9KTsKICAgIEFTU0VSVF9FUShyLnRyYWRlcy5zaXplKCks
-IDJ1KTsKICAgIEVYUEVDVF9FUShyLnRyYWRlc1swXS5wcmljZS52YWx1ZSwgMTAwMCk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXNbMV0ucHJpY2UudmFsdWUsIDk5MCk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXNbMV0ucXR5LnZhbHVlLCAyKTsKICAgIEVYUEVDVF9FUShlLnN0b3Bfb3JkZXJfY291bnQoKSwgMHUpOwp9CgpURVNUKFN0b3BUZXN0LCBSZXBsYWNlU3RvcE9yZGVyKSB7CiAgICBFbmdpbmUgZTsKICAgIGUucHJvY2VzcyhtYWtlX3N0b3AoMSwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OlN0b3BMaW1pdCwgMTAwNCwgNCwgMTAwNSkpOwogICAgRVhQRUNUX1RSVUUoZS5yZXBsYWNlKDEsIFByaWNlKDEwMDMpLCBRdWFudGl0eSg2KSkpOwogICAgRVhQRUNUX1RSVUUoZS5oYXNfb3JkZXIoMSkpOwogICAgRVhQRUNUX0VRKGUuc3RvcF9vcmRlcl9jb3VudCgpLCAxdSk7CiAgICBFWFBFQ1RfRVEoY291bnRfZXZlbnRzKGUsIEV2ZW50VHlwZTo6T3JkZXJSZXBsYWNlZCksIDF1KTsKCiAgICAvLyBRdW90ZSBhdCAxMDA1IHRyaWdnZXJzIHRoZSBzdG9wLWxpbWl0OyBpdCByZXN0cyBhdCB0aGUgbmV3IHByaWNlIGFuZCBxdHkuCiAgICBlLnByb2Nlc3MoT3JkZXJ7MiwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwNSksIFF1YW50aXR5KDEpLCBRdWFudGl0eSgxKSwgMCwgMH0pOwogICAgRVhQRUNUX0VRKGUuc3RvcF9vcmRlcl9jb3VudCgpLCAwdSk7CiAgICBBU1NFUlRfVFJVRShlLmJvb2soKS5i
-ZXN0X2JpZCgpLmhhc192YWx1ZSgpKTsKICAgIEVYUEVDVF9FUShlLmJvb2soKS5iZXN0X2JpZCgpLT52YWx1ZSwgMTAwMyk7CiAgICBFWFBFQ1RfRVEoZS5ib29rKCkuYmlkcy5hdChQcmljZSgxMDAzKSkudG90YWxfcXR5LnZhbHVlLCA2KTsKCiAgICBFWFBFQ1RfRkFMU0UoZS5yZXBsYWNlKDk5OSwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDEpKSk7Cn0KClRFU1QoTG9nVGVzdCwgQ29tcGFjdEtlZXBzQm9va1N0YXRlQW5kU2hyaW5rc0xvZykgewogICAgRW5naW5lIGU7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDEwKSwgUXVhbnRpdHkoMTApLCAwLCAwfSk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MiwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDAwKSwgUXVhbnRpdHkoNCksIFF1YW50aXR5KDQpLCAwLCAwfSk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MywgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSg5OTApLCBRdWFudGl0eSgzKSwgUXVhbnRpdHkoMyksIDAsIDB9KTsKICAgIGUucHJvY2VzcyhPcmRlcns0LCBTaWRlOjpTZWxsLCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDEwKSwgUXVhbnRpdHkoMyksIFF1YW50aXR5KDMpLCAwLCAwfSk7CiAgICBlLnByb2Nlc3MobWFrZV9zdG9wKDUsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6U3RvcCwgMCwgMiwgOTgwKSk7CiAgICBjb25zdCBzaXpl
-X3QgYmVmb3JlID0gZS5sb2coKS5zaXplKCk7CgogICAgZS5jb21wYWN0X2xvZygpOwogICAgRVhQRUNUX0xUKGUubG9nKCkuc2l6ZSgpLCBiZWZvcmUpOwogICAgRVhQRUNUX0VRKGUubG9nKCkuc2l6ZSgpLCA0dSk7IC8vIDMgcmVzdGluZyBvcmRlcnMgKyAxIHdhaXRpbmcgc3RvcAoKICAgIGF1dG8gcmVwbGF5ZWQgPSBlLmxvZygpLnJlcGxheSgpOwogICAgRVhQRUNUX0VRKHJlcGxheWVkLm9yZGVyX2luZGV4LnNpemUoKSwgZS5ib29rKCkub3JkZXJfaW5kZXguc2l6ZSgpKTsKICAgIEVYUEVDVF9FUShyZXBsYXllZC5iZXN0X2JpZCgpLCBlLmJvb2soKS5iZXN0X2JpZCgpKTsKICAgIEVYUEVDVF9FUShyZXBsYXllZC5iZXN0X2FzaygpLCBlLmJvb2soKS5iZXN0X2FzaygpKTsKICAgIEFTU0VSVF9FUShyZXBsYXllZC5vcmRlcl9pbmRleC5zaXplKCksIDN1KTsKICAgIEVYUEVDVF9FUShyZXBsYXllZC5hc2tzLmF0KFByaWNlKDEwMDApKS50b3RhbF9xdHkudmFsdWUsIDYpOwoKICAgIGF1dG8gcmVsb2FkZWQgPSBFdmVudExvZzo6ZGVzZXJpYWxpemUoZS5sb2coKS5zZXJpYWxpemUoKSk7CiAgICBhdXRvIHJlcGxheWVkMiA9IHJlbG9hZGVkLnJlcGxheSgpOwogICAgRVhQRUNUX0VRKHJlcGxheWVkMi5vcmRlcl9pbmRleC5zaXplKCksIGUuYm9vaygpLm9yZGVyX2luZGV4LnNpemUoKSk7CiAgICBFWFBFQ1RfRVEocmVwbGF5ZWQyLmJlc3RfYmlkKCksIGUuYm9vaygpLmJlc3RfYmlkKCkpOwogICAgRVhQRUNUX0VR
-KHJlcGxheWVkMi5iZXN0X2FzaygpLCBlLmJvb2soKS5iZXN0X2FzaygpKTsKCiAgICAvLyBOZXcgZXZlbnRzIGFmdGVyIGNvbXBhY3Rpb24gc3RpbGwgcmVwbGF5IGNvcnJlY3RseS4KICAgIGUucHJvY2VzcyhPcmRlcns2LCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSgxKSwgUXVhbnRpdHkoMSksIDAsIDB9KTsKICAgIGF1dG8gcmVwbGF5ZWQzID0gZS5sb2coKS5yZXBsYXkoKTsKICAgIEVYUEVDVF9FUShyZXBsYXllZDMuYXNrcy5hdChQcmljZSgxMDAwKSkudG90YWxfcXR5LnZhbHVlLCA1KTsKfQoKVEVTVChFbmdpbmVUZXN0LCBTZWxmVHJhZGVDYW5jZWxSZXN0aW5nKSB7CiAgICBFbmdpbmUgZTsKICAgIGUuc2V0X3NlbGZfdHJhZGVfcG9saWN5KFNlbGZUcmFkZVBvbGljeTo6Q2FuY2VsUmVzdGluZyk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgN30pOwogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpNYXJrZXQsIFByaWNlKDApLCBRdWFudGl0eSgzKSwgUXVhbnRpdHkoMyksIDAsIDd9KTsKICAgIEVYUEVDVF9UUlVFKHIuYWNjZXB0ZWQpOwogICAgRVhQRUNUX1RSVUUoci50cmFkZXMuZW1wdHkoKSk7CiAgICBFWFBFQ1RfRkFMU0UoZS5ib29rKCkuaGFzX29yZGVyKDEpKTsKICAgIEVYUEVD
-VF9GQUxTRShlLmJvb2soKS5oYXNfb3JkZXIoMikpOwogICAgRVhQRUNUX0ZBTFNFKGUuYm9vaygpLmJlc3RfYXNrKCkuaGFzX3ZhbHVlKCkpOwogICAgRVhQRUNUX0VRKGNvdW50X2V2ZW50cyhlLCBFdmVudFR5cGU6Ok9yZGVyQ2FuY2VsbGVkKSwgMnUpOyAvLyByZXN0aW5nIHNlbGYgb3JkZXIgKyBtYXJrZXQgcmVtYWluZGVyCn0KClRFU1QoRW5naW5lVGVzdCwgU2VsZlRyYWRlUmVqZWN0SW5jb21pbmcpIHsKICAgIEVuZ2luZSBlOwogICAgZS5zZXRfc2VsZl90cmFkZV9wb2xpY3koU2VsZlRyYWRlUG9saWN5OjpSZWplY3RJbmNvbWluZyk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgN30pOwogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDMpLCBRdWFudGl0eSgzKSwgMCwgN30pOwogICAgRVhQRUNUX0ZBTFNFKHIuYWNjZXB0ZWQpOwogICAgRVhQRUNUX0VRKHIucmVqZWN0X3JlYXNvbiwgInNlbGYtdHJhZGUgcHJldmVudGVkIik7CiAgICBFWFBFQ1RfVFJVRShyLnRyYWRlcy5lbXB0eSgpKTsKICAgIEVYUEVDVF9UUlVFKGUuYm9vaygpLmhhc19vcmRlcigxKSk7CiAgICBFWFBFQ1RfRkFMU0UoZS5ib29rKCkuaGFzX29yZGVyKDIpKTsKICAgIEVYUEVDVF9FUShjb3VudF9ldmVudHMoZSwg
-RXZlbnRUeXBlOjpPcmRlclJlamVjdGVkKSwgMXUpOwoKICAgIC8vIEEgZGlmZmVyZW50IGFjY291bnQgY2FuIHN0aWxsIG1hdGNoIHRoZSByZXN0aW5nIG9yZGVyLgogICAgYXV0byByMiA9IGUucHJvY2VzcyhPcmRlcnszLCBTaWRlOjpCdXksIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSgyKSwgUXVhbnRpdHkoMiksIDAsIDh9KTsKICAgIEVYUEVDVF9UUlVFKHIyLmFjY2VwdGVkKTsKICAgIEFTU0VSVF9FUShyMi50cmFkZXMuc2l6ZSgpLCAxdSk7CiAgICBFWFBFQ1RfRVEocjIudHJhZGVzWzBdLnF0eS52YWx1ZSwgMik7Cn0KCi8vIC0tLS0gQnVnIDE6IHJlcGxheSBtYXRjaGVzIGxpdmUgYm9vayB3aXRoIENhbmNlbFJlc3RpbmcgLS0tLQpURVNUKEVuZ2luZVRlc3QsIFNlbGZUcmFkZUNhbmNlbFJlc3RpbmdSZXBsYXlNYXRjaGVzKSB7CiAgICBFbmdpbmUgZTsKICAgIGUuc2V0X3NlbGZfdHJhZGVfcG9saWN5KFNlbGZUcmFkZVBvbGljeTo6Q2FuY2VsUmVzdGluZyk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgN30pOwogICAgYXV0byByID0gZS5wcm9jZXNzKE9yZGVyezIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpNYXJrZXQsIFByaWNlKDApLCBRdWFudGl0eSgzKSwgUXVhbnRpdHkoMyksIDAsIDd9KTsKICAgIEVYUEVDVF9UUlVFKHIuYWNjZXB0ZWQpOwogICAg
-YXV0byBiMSA9IGUuYm9vaygpOwogICAgYXV0byBiMiA9IGUubG9nKCkucmVwbGF5KCk7CiAgICBFWFBFQ1RfRVEoYjEub3JkZXJfaW5kZXguc2l6ZSgpLCBiMi5vcmRlcl9pbmRleC5zaXplKCkpOwogICAgRVhQRUNUX0VRKGIxLmJlc3RfYmlkKCksIGIyLmJlc3RfYmlkKCkpOwogICAgRVhQRUNUX0VRKGIxLmJlc3RfYXNrKCksIGIyLmJlc3RfYXNrKCkpOwp9CgovLyAtLS0tIEJ1ZyAyOiBhbGwgc3RvcHMgaGl0IGJ5IHNhbWUgdHJhZGUgcHJpY2VzIGZpcmUgLS0tLQpURVNUKFN0b3BUZXN0LCBBbGxTdG9wc0hpdEJ5U2FtZVRyYWRlRmlyZSkgewogICAgRW5naW5lIGU7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAxMCksIFF1YW50aXR5KDIwKSwgUXVhbnRpdHkoMjApLCAwLCAwfSk7CiAgICBlLnByb2Nlc3MobWFrZV9zdG9wKDIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpTdG9wLCAwLCAzLCAxMDA1KSk7CiAgICBlLnByb2Nlc3MobWFrZV9zdG9wKDMsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpTdG9wLCAwLCAyLCAxMDA1KSk7CiAgICBhdXRvIHIgPSBlLnByb2Nlc3MoT3JkZXJ7NCwgU2lkZTo6QnV5LCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDEwKSwgUXVhbnRpdHkoNSksIFF1YW50aXR5KDUpLCAwLCAwfSk7CiAgICBFWFBFQ1RfRVEoci50cmFkZXMuc2l6ZSgpLCAzdSk7CiAgICBFWFBFQ1RfRVEoZS5zdG9wX29yZGVyX2NvdW50KCksIDB1KTsK
-ICAgIEVYUEVDVF9FUShjb3VudF9ldmVudHMoZSwgRXZlbnRUeXBlOjpTdG9wVHJpZ2dlcmVkKSwgMnUpOwp9CgovLyAtLS0tIEJ1ZyAzOiByZXBsYWNlIHNlbGYtdHJhZGluZyByZWplY3RlZCBsZWF2ZXMgb2xkIG9yZGVyIGluIHBsYWNlIC0tLS0KVEVTVChFbmdpbmVUZXN0LCBSZXBsYWNlUmVqZWN0SW5jb21pbmdMZWF2ZXNPcmRlckluUGxhY2UpIHsKICAgIEVuZ2luZSBlOwogICAgZS5zZXRfc2VsZl90cmFkZV9wb2xpY3koU2VsZlRyYWRlUG9saWN5OjpSZWplY3RJbmNvbWluZyk7CiAgICBlLnByb2Nlc3MoT3JkZXJ7MSwgU2lkZTo6U2VsbCwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoMTAwMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgN30pOwogICAgZS5wcm9jZXNzKE9yZGVyezIsIFNpZGU6OkJ1eSwgT3JkZXJUeXBlOjpMaW1pdCwgUHJpY2UoOTkwKSwgUXVhbnRpdHkoMyksIFF1YW50aXR5KDMpLCAwLCA3fSk7CiAgICBFWFBFQ1RfRkFMU0UoZS5yZXBsYWNlKDIsIFByaWNlKDEwMDUpLCBRdWFudGl0eSgzKSkpOwogICAgRVhQRUNUX1RSVUUoZS5ib29rKCkuaGFzX29yZGVyKDIpKTsKICAgIGF1dG8gbyA9IGUuYm9vaygpLmZpbmRfb3JkZXIoMik7CiAgICBBU1NFUlRfVFJVRShvLmhhc192YWx1ZSgpKTsKICAgIEVYUEVDVF9FUShvLT5wcmljZS52YWx1ZSwgOTkwKTsKICAgIEVYUEVDVF9FUShjb3VudF9ldmVudHMoZSwgRXZlbnRUeXBlOjpPcmRlclJlamVjdGVkKSwgMXUpOwp9CgovLyAtLS0t
-IEJ1ZyA0OiBDYW5jZWxSZXN0aW5nIG9ubHkgY2FuY2VscyByZWFjaGVkIG9yZGVycyAtLS0tClRFU1QoRW5naW5lVGVzdCwgQ2FuY2VsUmVzdGluZ09ubHlDYW5jZWxzUmVhY2hlZCkgewogICAgRW5naW5lIGU7CiAgICBlLnNldF9zZWxmX3RyYWRlX3BvbGljeShTZWxmVHJhZGVQb2xpY3k6OkNhbmNlbFJlc3RpbmcpOwogICAgZS5wcm9jZXNzKE9yZGVyezEsIFNpZGU6OlNlbGwsIE9yZGVyVHlwZTo6TGltaXQsIFByaWNlKDEwMDApLCBRdWFudGl0eSg1KSwgUXVhbnRpdHkoNSksIDAsIDJ9KTsKICAgIGUucHJvY2VzcyhPcmRlcnsyLCBTaWRlOjpTZWxsLCBPcmRlclR5cGU6OkxpbWl0LCBQcmljZSgxMDAwKSwgUXVhbnRpdHkoNSksIFF1YW50aXR5KDUpLCAwLCA3fSk7CiAgICBhdXRvIHIgPSBlLnByb2Nlc3MoT3JkZXJ7MywgU2lkZTo6QnV5LCBPcmRlclR5cGU6Ok1hcmtldCwgUHJpY2UoMCksIFF1YW50aXR5KDUpLCBRdWFudGl0eSg1KSwgMCwgN30pOwogICAgRVhQRUNUX1RSVUUoci5hY2NlcHRlZCk7CiAgICBFWFBFQ1RfRkFMU0UoZS5ib29rKCkuaGFzX29yZGVyKDEpKTsKICAgIEVYUEVDVF9UUlVFKGUuYm9vaygpLmhhc19vcmRlcigyKSk7CiAgICBFWFBFQ1RfRVEoY291bnRfZXZlbnRzKGUsIEV2ZW50VHlwZTo6T3JkZXJDYW5jZWxsZWQpLCAwdSk7Cn0KCi8vIC0tLS0gQnVnIDU6IGV2ZW50IGxvZyB0aHJvd3Mgb24gc2hvcnQgZGF0YSAtLS0tClRFU1QoRXZlbnRUZXN0LCBEZXNlcmlhbGl6ZVRocm93c09u
-U2hvcnREYXRhKSB7CiAgICBzdGQ6OnZlY3Rvcjx1aW50OF90PiBkYXRhOwogICAgRVhQRUNUX1RIUk9XKEV2ZW50TG9nOjpkZXNlcmlhbGl6ZShkYXRhKSwgc3RkOjpydW50aW1lX2Vycm9yKTsKfQo=
+#include "money/money.hpp"
+#include "order/order.hpp"
+#include "book/order_book.hpp"
+#include "matching/engine.hpp"
+#include "events/log.hpp"
+#include "events/event.hpp"
+#include "engine/sharded_engine.hpp"
+#include "feed/csv_feed.hpp"
+
+#include <gtest/gtest.h>
+#include <thread>
+#include <vector>
+#include <sstream>
+#include <atomic>
+
+using namespace me;
+
+// ---- Stop orders ----
+namespace {
+Order make_stop(OrderId id, Side side, OrderType type, int64_t price, int64_t qty,
+                int64_t stop_price) {
+    return Order{id, side, type, Price(price), Quantity(qty), Quantity(qty), 0, 0,
+                 Price(stop_price)};
+}
+size_t count_events(const Engine& e, EventType type) {
+    size_t n = 0;
+    for (const auto& ev : e.log().events())
+        if (ev.type == type) ++n;
+    return n;
+}
+} // namespace
+
+TEST(StopTest, BuyStopTriggersOnTradeAtOrAbove) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(5), Quantity(5), 0, 0});
+    auto stop = e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 3, 1005));
+    EXPECT_TRUE(stop.accepted);
+    EXPECT_TRUE(stop.trades.empty());
+    EXPECT_EQ(e.stop_order_count(), 1u);
+    EXPECT_FALSE(e.book().has_order(2)); // stop waits outside the book
+
+    auto r = e.process(Order{3, Side::Buy, OrderType::Limit, Price(1005), Quantity(2), Quantity(2), 0, 0});
+    EXPECT_TRUE(r.accepted);
+    ASSERT_EQ(r.trades.size(), 2u);
+    EXPECT_EQ(r.trades[0].qty.value, 2);
+    EXPECT_EQ(r.trades[1].qty.value, 3);
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    EXPECT_EQ(count_events(e, EventType::StopTriggered), 1u);
+    EXPECT_FALSE(e.book().best_ask().has_value()); // 5 qty consumed: 2 + 3
+}
+
+TEST(StopTest, SellStopTriggersOnTradeAtOrBelow) {
+    Engine e;
+    e.process(Order{1, Side::Buy, OrderType::Limit, Price(990), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(2, Side::Sell, OrderType::Stop, 0, 2, 990));
+    auto r = e.process(Order{3, Side::Sell, OrderType::Limit, Price(990), Quantity(1), Quantity(1), 0, 0});
+    ASSERT_EQ(r.trades.size(), 2u); // 1 from the incoming sell, 2 from the triggered stop
+    EXPECT_EQ(r.trades[0].qty.value, 1);
+    EXPECT_EQ(r.trades[1].qty.value, 2);
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    ASSERT_TRUE(e.book().best_bid().has_value());
+    EXPECT_EQ(e.book().best_bid()->value, 990);
+    EXPECT_EQ(e.book().bids.at(Price(990)).total_qty.value, 2); // 5 - 1 - 2
+}
+
+TEST(StopTest, BuyStopStaysUntriggeredBelowStopPrice) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 1, 1010));
+    auto r = e.process(Order{3, Side::Buy, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    EXPECT_EQ(r.trades.size(), 1u);
+    EXPECT_EQ(e.stop_order_count(), 1u); // trade was at 1000, stop is 1010
+}
+
+TEST(StopTest, StopLimitRestsWhenNotCrossing) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(2, Side::Buy, OrderType::StopLimit, 1004, 4, 1005));
+    auto r = e.process(Order{3, Side::Buy, OrderType::Limit, Price(1005), Quantity(1), Quantity(1), 0, 0});
+    EXPECT_EQ(r.trades.size(), 1u); // trade at 1005 triggers the stop-limit
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    ASSERT_TRUE(e.book().best_bid().has_value());
+    EXPECT_EQ(e.book().best_bid()->value, 1004);
+    EXPECT_EQ(e.book().bids.at(Price(1004)).total_qty.value, 4);
+}
+
+TEST(StopTest, CancelStopOrder) {
+    Engine e;
+    e.process(make_stop(1, Side::Buy, OrderType::Stop, 0, 5, 1000));
+    EXPECT_TRUE(e.has_order(1));
+    EXPECT_TRUE(e.cancel(1));
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    EXPECT_FALSE(e.cancel(1));
+}
+
+TEST(StopTest, InvalidStopPriceRejected) {
+    Engine e;
+    auto r = e.process(make_stop(1, Side::Buy, OrderType::Stop, 0, 5, 0));
+    EXPECT_FALSE(r.accepted);
+    EXPECT_EQ(r.reject_reason, "zero or negative stop price");
+}
+
+TEST(StopTest, DuplicateStopIdRejected) {
+    Engine e;
+    e.process(make_stop(1, Side::Buy, OrderType::Stop, 0, 5, 1000));
+    auto r = e.process(Order{1, Side::Buy, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 0});
+    EXPECT_FALSE(r.accepted);
+    EXPECT_EQ(r.reject_reason, "duplicate order id");
+}
+
+TEST(StopTest, ReplayAfterStopTrigger) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 3, 1005));
+    e.process(Order{3, Side::Buy, OrderType::Limit, Price(1005), Quantity(2), Quantity(2), 0, 0});
+    auto book2 = e.log().replay();
+    EXPECT_EQ(book2.order_index.size(), e.book().order_index.size());
+    EXPECT_EQ(book2.best_bid(), e.book().best_bid());
+    EXPECT_EQ(book2.best_ask(), e.book().best_ask());
+}
+
+TEST(StopTest, SerializeRoundTripWithStopEvents) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 3, 1005));
+    e.process(Order{3, Side::Buy, OrderType::Limit, Price(1005), Quantity(2), Quantity(2), 0, 0});
+    auto data = e.log().serialize();
+    auto log2 = EventLog::deserialize(data);
+    EXPECT_EQ(log2.size(), e.log().size());
+    auto b1 = e.log().replay();
+    auto b2 = log2.replay();
+    EXPECT_EQ(b1.best_bid(), b2.best_bid());
+    EXPECT_EQ(b1.best_ask(), b2.best_ask());
+    EXPECT_EQ(b1.order_index.size(), b2.order_index.size());
+}
+
+// ---- Multi-instrument sharding ----
+namespace {
+Order make_symbol_order(OrderId id, Side side, OrderType type, int64_t price, int64_t qty,
+                        const std::string& symbol, int64_t stop_price = 0) {
+    return Order{id, side, type, Price(price), Quantity(qty), Quantity(qty), 0, 0,
+                 Price(stop_price), symbol};
+}
+} // namespace
+
+TEST(ShardedTest, SymbolsAreIsolated) {
+    ShardedEngine router;
+    router.submit(make_symbol_order(1, Side::Sell, OrderType::Limit, 1000, 5, "AAPL"));
+    auto r = router.submit(make_symbol_order(1, Side::Buy, OrderType::Limit, 1000, 5, "MSFT"));
+    EXPECT_TRUE(r.trades.empty()); // different books, no cross
+    EXPECT_EQ(router.instrument_count(), 2u);
+    ASSERT_TRUE(router.best_ask("AAPL").has_value());
+    EXPECT_EQ(router.best_ask("AAPL")->value, 1000);
+    ASSERT_TRUE(router.best_bid("MSFT").has_value());
+    EXPECT_EQ(router.best_bid("MSFT")->value, 1000);
+    EXPECT_FALSE(router.best_bid("AAPL").has_value());
+    EXPECT_FALSE(router.best_bid("UNKNOWN").has_value());
+}
+
+TEST(ShardedTest, SameSymbolMatches) {
+    ShardedEngine router;
+    router.submit(make_symbol_order(1, Side::Sell, OrderType::Limit, 1000, 5, "AAPL"));
+    auto r = router.submit(make_symbol_order(2, Side::Buy, OrderType::Limit, 1000, 5, "AAPL"));
+    ASSERT_EQ(r.trades.size(), 1u);
+    EXPECT_EQ(r.trades[0].symbol, "AAPL");
+    EXPECT_EQ(r.trades[0].qty.value, 5);
+}
+
+TEST(ShardedTest, StopOrdersWorkPerSymbol) {
+    ShardedEngine router;
+    router.submit(make_symbol_order(1, Side::Sell, OrderType::Limit, 1005, 5, "AAPL"));
+    router.submit(make_symbol_order(2, Side::Buy, OrderType::Stop, 0, 3, "AAPL", 1005));
+    router.submit(make_symbol_order(3, Side::Buy, OrderType::Limit, 1005, 2, "AAPL"));
+    // 2 + 3 = 5, so AAPL ask is gone; MSFT book is independent
+    EXPECT_FALSE(router.best_ask("AAPL").has_value());
+    EXPECT_TRUE(router.submit(make_symbol_order(1, Side::Buy, OrderType::Limit, 500, 1, "MSFT")).accepted);
+    ASSERT_TRUE(router.best_bid("MSFT").has_value());
+    EXPECT_EQ(router.best_bid("MSFT")->value, 500);
+}
+
+TEST(ShardedTest, ConcurrentSubmissionsAcrossSymbols) {
+    ShardedEngine router;
+    const int per_symbol = 100;
+    const std::vector<std::string> syms = {"AAPL", "MSFT", "GOOG"};
+    std::vector<std::thread> threads;
+    std::atomic<int> trade_count{0};
+    for (const auto& sym : syms) {
+        threads.emplace_back([&router, &sym, &trade_count, per_symbol]() {
+            for (int i = 0; i < per_symbol; i++)
+                router.submit(make_symbol_order(static_cast<OrderId>(i + 1), Side::Sell,
+                                                OrderType::Limit, 1000, 1, sym));
+            for (int i = 0; i < per_symbol; i++) {
+                auto r = router.submit(make_symbol_order(static_cast<OrderId>(1000 + i + 1),
+                                                         Side::Buy, OrderType::Limit, 1000, 1, sym));
+                trade_count += static_cast<int>(r.trades.size());
+            }
+        });
+    }
+    for (auto& t : threads) t.join();
+    EXPECT_EQ(router.instrument_count(), syms.size());
+    EXPECT_EQ(trade_count.load(), per_symbol * static_cast<int>(syms.size()));
+}
+
+// ---- Market-data feed ----
+TEST(FeedTest, ParsesAllFields) {
+    std::istringstream in("AAPL,buy,stoplimit,1005,10,1010,77\n");
+    CsvFeed feed(in);
+    Order o;
+    ASSERT_TRUE(feed.next(o));
+    EXPECT_EQ(o.symbol, "AAPL");
+    EXPECT_EQ(o.side, Side::Buy);
+    EXPECT_EQ(o.type, OrderType::StopLimit);
+    EXPECT_EQ(o.price.value, 1005);
+    EXPECT_EQ(o.qty.value, 10);
+    EXPECT_EQ(o.stop_price.value, 1010);
+    EXPECT_EQ(o.id, 77u);
+    EXPECT_FALSE(feed.next(o));
+}
+
+TEST(FeedTest, SkipsHeaderCommentsAndBadLines) {
+    std::istringstream in(
+        "symbol,side,type,price,qty,stop_price,id\n"
+        "# comment\n"
+        "\n"
+        "bad,line\n"
+        "MSFT,sell,limit,500,4,,9\n");
+    CsvFeed feed(in);
+    Order o;
+    ASSERT_TRUE(feed.next(o));
+    EXPECT_EQ(o.symbol, "MSFT");
+    EXPECT_EQ(o.id, 9u);
+    EXPECT_EQ(feed.skipped(), 1u);
+    EXPECT_NE(feed.last_error().empty());
+
+    std::istringstream auto_ids("AAPL,buy,market,0,3\nAAPL,buy,limit,100,2\n");
+    CsvFeed feed2(auto_ids);
+    ASSERT_TRUE(feed2.next(o));
+    EXPECT_EQ(o.type, OrderType::Market);
+    EXPECT_EQ(o.id, 1u);
+    ASSERT_TRUE(feed2.next(o));
+    EXPECT_EQ(o.id, 2u);
+}
+
+TEST(FeedTest, RoutesFeedToShardedEngine) {
+    std::istringstream in(
+        "AAPL,sell,limit,1000,10,,1\n"
+        "MSFT,sell,limit,500,4,,2\n"
+        "AAPL,buy,limit,1000,6,,3\n"
+        "MSFT,buy,limit,495,2,,4\n"
+        "MSFT,buy,stop,0,2,490,5\n"
+        "MSFT,sell,limit,495,2,,6\n");
+    CsvFeed feed(in);
+    ShardedEngine router;
+    Order o;
+    size_t trade_qty = 0;
+    while (feed.next(o)) {
+        auto r = router.submit(o);
+        for (const auto& t : r.trades) trade_qty += static_cast<size_t>(t.qty.value);
+    }
+    EXPECT_EQ(trade_qty, 10u); // 6 AAPL + 2 MSFT limit + 2 MSFT stop
+    EXPECT_EQ(router.instrument_count(), 2u);
+    ASSERT_TRUE(router.best_ask("AAPL").has_value());
+    EXPECT_EQ(router.best_ask("AAPL")->value, 1000);
+}
+
+// ---- Symbol limit ----
+TEST(SymbolTest, RejectsLongSymbol) {
+    EXPECT_EQ(sizeof(Symbol), static_cast<size_t>(16));
+    EXPECT_EQ(Symbol("ABCDEFGHIJKLMNOP").size(), static_cast<size_t>(16));
+    EXPECT_THROW((void)Symbol("ABCDEFGHIJKLMNOPQ"), std::invalid_argument);
+    Order o;
+    EXPECT_THROW(o.symbol = std::string(17, 'X'), std::invalid_argument);
+    EXPECT_EQ(o.symbol, "DEFAULT");
+}
+
+TEST(SymbolTest, CsvFeedSkipsLongSymbolLines) {
+    std::istringstream in(
+        "ABCDEFGHIJKLMNOPQ,buy,limit,100,1\n"
+        "ABCDEFGHIJKLMNOPR,buy,limit,100,1\n"
+        "AAPL,buy,limit,100,2,,5\n");
+    CsvFeed feed(in);
+    Order o;
+    ASSERT_TRUE(feed.next(o));
+    EXPECT_EQ(o.symbol, "AAPL");
+    EXPECT_EQ(o.id, 5u);
+    EXPECT_EQ(feed.skipped(), 2u);
+    EXPECT_NE(feed.last_error().find("longer than 16"), std::string::npos);
+    EXPECT_FALSE(feed.next(o));
+}
+
+TEST(ShardedTest, LongSymbolsCannotCollideIntoOneShard) {
+    ShardedEngine router;
+    // Same 16-byte prefix, different 17th byte: both must be rejected, not merged.
+    const std::string a = "ABCDEFGHIJKLMNOP1";
+    const std::string b = "ABCDEFGHIJKLMNOP2";
+    EXPECT_THROW((void)Symbol(a), std::invalid_argument);
+    EXPECT_THROW((void)Symbol(b), std::invalid_argument);
+    EXPECT_THROW(router.submit(make_symbol_order(1, Side::Buy, OrderType::Limit, 100, 1, a)),
+                 std::invalid_argument);
+    EXPECT_THROW(router.submit(make_symbol_order(2, Side::Buy, OrderType::Limit, 100, 1, b)),
+                 std::invalid_argument);
+    EXPECT_THROW(router.best_bid(a), std::invalid_argument);
+    EXPECT_THROW(router.best_ask(b), std::invalid_argument);
+    EXPECT_EQ(router.instrument_count(), 0u);
+    // The 16-byte name is a separate valid instrument.
+    router.submit(make_symbol_order(3, Side::Buy, OrderType::Limit, 100, 1, "ABCDEFGHIJKLMNOP"));
+    EXPECT_EQ(router.instrument_count(), 1u);
+    EXPECT_TRUE(router.best_bid("ABCDEFGHIJKLMNOP").has_value());
+}
+
+// ---- Quote triggers, stop replace, compaction and self-trade prevention ----
+TEST(StopTest, BuyStopTriggersOnAskQuoteRise) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    e.process(Order{2, Side::Sell, OrderType::Limit, Price(1010), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(3, Side::Buy, OrderType::Stop, 0, 2, 1005));
+    EXPECT_EQ(e.stop_order_count(), 1u);
+
+    // Trade at 1000 does not touch the stop, but it removes the best ask,
+    // so the new best ask (1010) is at or above the stop (1005).
+    auto r = e.process(Order{4, Side::Buy, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    ASSERT_EQ(r.trades.size(), 2u);
+    EXPECT_EQ(r.trades[0].price.value, 1000);
+    EXPECT_EQ(r.trades[1].price.value, 1010);
+    EXPECT_EQ(r.trades[1].qty.value, 2);
+    EXPECT_EQ(e.stop_order_count(), 0u);
+}
+
+TEST(StopTest, SellStopTriggersOnBidQuoteFall) {
+    Engine e;
+    e.process(Order{1, Side::Buy, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    e.process(Order{2, Side::Buy, OrderType::Limit, Price(990), Quantity(5), Quantity(5), 0, 0});
+    e.process(make_stop(3, Side::Sell, OrderType::Stop, 0, 2, 995));
+    EXPECT_EQ(e.stop_order_count(), 1u);
+
+    // Trade at 1000 does not touch the sell stop, but it removes the best bid,
+    // so the new best bid (990) is at or below the stop (995).
+    auto r = e.process(Order{4, Side::Sell, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    ASSERT_EQ(r.trades.size(), 2u);
+    EXPECT_EQ(r.trades[0].price.value, 1000);
+    EXPECT_EQ(r.trades[1].price.value, 990);
+    EXPECT_EQ(r.trades[1].qty.value, 2);
+    EXPECT_EQ(e.stop_order_count(), 0u);
+}
+
+TEST(StopTest, ReplaceStopOrder) {
+    Engine e;
+    e.process(make_stop(1, Side::Buy, OrderType::StopLimit, 1004, 4, 1005));
+    EXPECT_TRUE(e.replace(1, Price(1003), Quantity(6)));
+    EXPECT_TRUE(e.has_order(1));
+    EXPECT_EQ(e.stop_order_count(), 1u);
+    EXPECT_EQ(count_events(e, EventType::OrderReplaced), 1u);
+
+    // Quote at 1005 triggers the stop-limit; it rests at the new price and qty.
+    e.process(Order{2, Side::Sell, OrderType::Limit, Price(1005), Quantity(1), Quantity(1), 0, 0});
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    ASSERT_TRUE(e.book().best_bid().has_value());
+    EXPECT_EQ(e.book().best_bid()->value, 1003);
+    EXPECT_EQ(e.book().bids.at(Price(1003)).total_qty.value, 6);
+
+    EXPECT_FALSE(e.replace(999, Price(1000), Quantity(1)));
+}
+
+TEST(LogTest, CompactKeepsBookStateAndShrinksLog) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(10), Quantity(10), 0, 0});
+    e.process(Order{2, Side::Buy, OrderType::Limit, Price(1000), Quantity(4), Quantity(4), 0, 0});
+    e.process(Order{3, Side::Buy, OrderType::Limit, Price(990), Quantity(3), Quantity(3), 0, 0});
+    e.process(Order{4, Side::Sell, OrderType::Limit, Price(1010), Quantity(3), Quantity(3), 0, 0});
+    e.process(make_stop(5, Side::Sell, OrderType::Stop, 0, 2, 980));
+    const size_t before = e.log().size();
+
+    e.compact_log();
+    EXPECT_LT(e.log().size(), before);
+    EXPECT_EQ(e.log().size(), 4u); // 3 resting orders + 1 waiting stop
+
+    auto replayed = e.log().replay();
+    EXPECT_EQ(replayed.order_index.size(), e.book().order_index.size());
+    EXPECT_EQ(replayed.best_bid(), e.book().best_bid());
+    EXPECT_EQ(replayed.best_ask(), e.book().best_ask());
+    ASSERT_EQ(replayed.order_index.size(), 3u);
+    EXPECT_EQ(replayed.asks.at(Price(1000)).total_qty.value, 6);
+
+    auto reloaded = EventLog::deserialize(e.log().serialize());
+    auto replayed2 = reloaded.replay();
+    EXPECT_EQ(replayed2.order_index.size(), e.book().order_index.size());
+    EXPECT_EQ(replayed2.best_bid(), e.book().best_bid());
+    EXPECT_EQ(replayed2.best_ask(), e.book().best_ask());
+
+    // New events after compaction still replay correctly.
+    e.process(Order{6, Side::Buy, OrderType::Limit, Price(1000), Quantity(1), Quantity(1), 0, 0});
+    auto replayed3 = e.log().replay();
+    EXPECT_EQ(replayed3.asks.at(Price(1000)).total_qty.value, 5);
+}
+
+TEST(EngineTest, SelfTradeCancelResting) {
+    Engine e;
+    e.set_self_trade_policy(SelfTradePolicy::CancelResting);
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 7});
+    auto r = e.process(Order{2, Side::Buy, OrderType::Market, Price(0), Quantity(3), Quantity(3), 0, 7});
+    EXPECT_TRUE(r.accepted);
+    EXPECT_TRUE(r.trades.empty());
+    EXPECT_FALSE(e.book().has_order(1));
+    EXPECT_FALSE(e.book().has_order(2));
+    EXPECT_FALSE(e.book().best_ask().has_value());
+    EXPECT_EQ(count_events(e, EventType::OrderCancelled), 2u); // resting self order + market remainder
+}
+
+TEST(EngineTest, SelfTradeRejectIncoming) {
+    Engine e;
+    e.set_self_trade_policy(SelfTradePolicy::RejectIncoming);
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 7});
+    auto r = e.process(Order{2, Side::Buy, OrderType::Limit, Price(1000), Quantity(3), Quantity(3), 0, 7});
+    EXPECT_FALSE(r.accepted);
+    EXPECT_EQ(r.reject_reason, "self-trade prevented");
+    EXPECT_TRUE(r.trades.empty());
+    EXPECT_TRUE(e.book().has_order(1));
+    EXPECT_FALSE(e.book().has_order(2));
+    EXPECT_EQ(count_events(e, EventType::OrderRejected), 1u);
+
+    // A different account can still match the resting order.
+    auto r2 = e.process(Order{3, Side::Buy, OrderType::Limit, Price(1000), Quantity(2), Quantity(2), 0, 8});
+    EXPECT_TRUE(r2.accepted);
+    ASSERT_EQ(r2.trades.size(), 1u);
+    EXPECT_EQ(r2.trades[0].qty.value, 2);
+}
+
+// ---- Bug 1: replay matches live book with CancelResting ----
+TEST(EngineTest, SelfTradeCancelRestingReplayMatches) {
+    Engine e;
+    e.set_self_trade_policy(SelfTradePolicy::CancelResting);
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 7});
+    auto r = e.process(Order{2, Side::Buy, OrderType::Market, Price(0), Quantity(3), Quantity(3), 0, 7});
+    EXPECT_TRUE(r.accepted);
+    auto b1 = e.book();
+    auto b2 = e.log().replay();
+    EXPECT_EQ(b1.order_index.size(), b2.order_index.size());
+    EXPECT_EQ(b1.best_bid(), b2.best_bid());
+    EXPECT_EQ(b1.best_ask(), b2.best_ask());
+}
+
+// ---- Bug 2: all stops hit by same trade prices fire ----
+TEST(StopTest, AllStopsHitBySameTradeFire) {
+    Engine e;
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1010), Quantity(20), Quantity(20), 0, 0});
+    e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 3, 1005));
+    e.process(make_stop(3, Side::Buy, OrderType::Stop, 0, 2, 1005));
+    auto r = e.process(Order{4, Side::Buy, OrderType::Limit, Price(1010), Quantity(5), Quantity(5), 0, 0});
+    EXPECT_EQ(r.trades.size(), 3u);
+    EXPECT_EQ(e.stop_order_count(), 0u);
+    EXPECT_EQ(count_events(e, EventType::StopTriggered), 2u);
+}
+
+// ---- Bug 3: replace self-trading rejected leaves old order in place ----
+TEST(EngineTest, ReplaceRejectIncomingLeavesOrderInPlace) {
+    Engine e;
+    e.set_self_trade_policy(SelfTradePolicy::RejectIncoming);
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 7});
+    e.process(Order{2, Side::Buy, OrderType::Limit, Price(990), Quantity(3), Quantity(3), 0, 7});
+    EXPECT_FALSE(e.replace(2, Price(1005), Quantity(3)));
+    EXPECT_TRUE(e.book().has_order(2));
+    auto o = e.book().find_order(2);
+    ASSERT_TRUE(o.has_value());
+    EXPECT_EQ(o->price.value, 990);
+    EXPECT_EQ(count_events(e, EventType::OrderRejected), 1u);
+}
+
+// ---- Bug 4: CancelResting only cancels reached orders ----
+TEST(EngineTest, CancelRestingOnlyCancelsReached) {
+    Engine e;
+    e.set_self_trade_policy(SelfTradePolicy::CancelResting);
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 2});
+    e.process(Order{2, Side::Sell, OrderType::Limit, Price(1000), Quantity(5), Quantity(5), 0, 7});
+    auto r = e.process(Order{3, Side::Buy, OrderType::Market, Price(0), Quantity(5), Quantity(5), 0, 7});
+    EXPECT_TRUE(r.accepted);
+    EXPECT_FALSE(e.book().has_order(1));
+    EXPECT_TRUE(e.book().has_order(2));
+    EXPECT_EQ(count_events(e, EventType::OrderCancelled), 0u);
+}
+
+// ---- Bug 5: event log throws on short data ----
+TEST(EventTest, DeserializeThrowsOnShortData) {
+    std::vector<uint8_t> data;
+    EXPECT_THROW(EventLog::deserialize(data), std::runtime_error);
+}
