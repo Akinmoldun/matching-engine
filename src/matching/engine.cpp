@@ -61,7 +61,51 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming) {
     return trades;
 }
 
+bool Engine::crosses_self(const Order& ord) const {
+    if (ord.account_id == 0) return false;
+    const bool is_buy = ord.side == Side::Buy;
+    const bool limit = ord.type == OrderType::Limit || ord.type == OrderType::StopLimit;
+    const auto& opposite = is_buy ? book_.asks : book_.bids;
+    for (const auto& entry : opposite) {
+        if (limit && (is_buy ? entry.first.value > ord.price.value
+                             : entry.first.value < ord.price.value)) {
+            continue;
+        }
+        for (const auto& resting : entry.second.orders) {
+            if (resting.account_id == ord.account_id) return true;
+        }
+    }
+    return false;
+}
+
+void Engine::cancel_self_resting(const Order& ord) {
+    if (ord.account_id == 0) return;
+    const bool is_buy = ord.side == Side::Buy;
+    const bool limit = ord.type == OrderType::Limit || ord.type == OrderType::StopLimit;
+    const auto& opposite = is_buy ? book_.asks : book_.bids;
+    std::vector<OrderId> ids;
+    for (const auto& entry : opposite) {
+        if (limit && (is_buy ? entry.first.value > ord.price.value
+                             : entry.first.value < ord.price.value)) {
+            continue;
+        }
+        for (const auto& resting : entry.second.orders) {
+            if (resting.account_id == ord.account_id) ids.push_back(resting.id);
+        }
+    }
+    for (OrderId id : ids) {
+        if (!book_.cancel_order(id)) continue;
+        Event ev;
+        ev.type = EventType::OrderCancelled;
+        OrderCancelledPayload p;
+        p.id = id;
+        ev.payload = p;
+        log_.append(ev);
+    }
+}
+
 std::vector<Trade> Engine::execute(const Order& ord) {
+    if (self_trade_policy_ == SelfTradePolicy::CancelResting) cancel_self_resting(ord);
     auto trades = match_order(book_, ord);
     for (const auto& t : trades) {
         Event te;
@@ -90,40 +134,47 @@ std::vector<Trade> Engine::execute(const Order& ord) {
 
 std::vector<Trade> Engine::trigger_stops(const std::vector<Trade>& trades) {
     std::vector<Trade> all;
-    std::deque<Trade> pending(trades.begin(), trades.end());
-    while (!pending.empty()) {
-        const Trade t = pending.front();
-        pending.pop_front();
-        bool triggered = true;
-        while (triggered) {
-            triggered = false;
-            for (auto it = stop_orders_.begin(); it != stop_orders_.end(); ++it) {
-                const bool hit = (it->side == Side::Buy)
-                                     ? t.price.value >= it->stop_price.value
-                                     : t.price.value <= it->stop_price.value;
-                if (!hit) continue;
-
-                Order o = *it;
-                stop_orders_.erase(it);
-                o.type = (o.type == OrderType::Stop) ? OrderType::Market : OrderType::Limit;
-                o.original_qty = o.qty;
-
-                Event ev;
-                ev.ts = o.ts;
-                ev.type = EventType::StopTriggered;
-                StopTriggeredPayload sp;
-                sp.order = o;
-                ev.payload = sp;
-                log_.append(ev);
-
-                auto new_trades = execute(o);
-                for (const auto& nt : new_trades) {
-                    all.push_back(nt);
-                    pending.push_back(nt);
+    std::deque<int64_t> pending_prices;
+    for (const auto& t : trades) pending_prices.push_back(t.price.value);
+    for (;;) {
+        auto it = std::find_if(stop_orders_.begin(), stop_orders_.end(),
+                               [&](const Order& stop) {
+            for (int64_t price : pending_prices) {
+                if (stop.side == Side::Buy ? price >= stop.stop_price.value
+                                           : price <= stop.stop_price.value) {
+                    return true;
                 }
-                triggered = true;
-                break;
             }
+            // Quote trigger: a buy stop fires when the best ask is at or above
+            // the stop price; a sell stop fires when the best bid is at or
+            // below it.
+            if (stop.side == Side::Buy) {
+                auto ask = book_.best_ask();
+                return ask && ask->value >= stop.stop_price.value;
+            }
+            auto bid = book_.best_bid();
+            return bid && bid->value <= stop.stop_price.value;
+        });
+        pending_prices.clear();
+        if (it == stop_orders_.end()) break;
+
+        Order o = *it;
+        stop_orders_.erase(it);
+        o.type = (o.type == OrderType::Stop) ? OrderType::Market : OrderType::Limit;
+        o.original_qty = o.qty;
+
+        Event ev;
+        ev.ts = o.ts;
+        ev.type = EventType::StopTriggered;
+        StopTriggeredPayload sp;
+        sp.order = o;
+        ev.payload = sp;
+        log_.append(ev);
+
+        auto new_trades = execute(o);
+        for (const auto& nt : new_trades) {
+            all.push_back(nt);
+            pending_prices.push_back(nt.price.value);
         }
     }
     return all;
@@ -150,6 +201,11 @@ Engine::ProcessResult Engine::process(const Order& incoming) {
     ord.original_qty = ord.qty;
     std::string reason;
     if (!valid_order(ord, reason)) return reject(reason);
+
+    if (self_trade_policy_ == SelfTradePolicy::RejectIncoming && !is_stop(ord.type) &&
+        crosses_self(ord)) {
+        return reject("self-trade prevented");
+    }
 
     if (ord.ts == 0) ord.ts = book_.next_ts();
     else book_.seq_counter = std::max(book_.seq_counter, ord.ts);
@@ -206,6 +262,46 @@ bool Engine::cancel(OrderId id) {
 bool Engine::replace(OrderId id, Price new_price, Quantity new_qty) {
     if (new_qty.value <= 0) return false;
     if (new_price.value < 0) return false;
+
+    auto stop_it = std::find_if(stop_orders_.begin(), stop_orders_.end(),
+                                [id](const Order& o) { return o.id == id; });
+    if (stop_it != stop_orders_.end()) {
+        Order newo = *stop_it;
+        stop_orders_.erase(stop_it);
+        newo.price = new_price;
+        newo.qty = new_qty;
+        newo.original_qty = new_qty;
+        newo.ts = book_.next_ts();
+
+        Event ce;
+        ce.ts = newo.ts;
+        ce.type = EventType::OrderCancelled;
+        OrderCancelledPayload cp;
+        cp.id = id;
+        ce.payload = cp;
+        log_.append(ce);
+
+        Event ae;
+        ae.ts = newo.ts;
+        ae.type = EventType::OrderAccepted;
+        OrderAcceptedPayload ap;
+        ap.order = newo;
+        ae.payload = ap;
+        log_.append(ae);
+
+        Event re;
+        re.ts = newo.ts;
+        re.type = EventType::OrderReplaced;
+        OrderReplacedPayload rp;
+        rp.old_id = id;
+        rp.new_order = newo;
+        re.payload = rp;
+        log_.append(re);
+
+        stop_orders_.push_back(newo);
+        return true;
+    }
+
     auto old = book_.find_order(id);
     if (!old) return false;
     book_.cancel_order(id);
@@ -242,6 +338,10 @@ bool Engine::replace(OrderId id, Price new_price, Quantity new_qty) {
 
     trigger_stops(trades);
     return true;
+}
+
+void Engine::compact_log() {
+    log_.compact(book_, stop_orders_);
 }
 
 } // namespace me
