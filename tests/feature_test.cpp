@@ -230,7 +230,7 @@ TEST(FeedTest, SkipsHeaderCommentsAndBadLines) {
     EXPECT_EQ(o.symbol, "MSFT");
     EXPECT_EQ(o.id, 9u);
     EXPECT_EQ(feed.skipped(), 1u);
-    EXPECT_NE(feed.last_error().empty());
+    EXPECT_FALSE(feed.last_error().empty());
 
     std::istringstream auto_ids("AAPL,buy,market,0,3\nAAPL,buy,limit,100,2\n");
     CsvFeed feed2(auto_ids);
