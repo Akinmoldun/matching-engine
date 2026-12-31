@@ -506,9 +506,10 @@ std::filesystem::path find_cli_binary() {
         "build-ci/matching_engine_main", "build-ci/matching_engine_main.exe",
         "build/matching_engine_main", "build/matching_engine_main.exe",
         "../matching_engine_main", "../matching_engine_main.exe",
+        "Release/matching_engine_main.exe", "Debug/matching_engine_main.exe",
+        "./Release/matching_engine_main.exe", "./Debug/matching_engine_main.exe",
         "build/Release/matching_engine_main.exe",
-        "build/Debug/matching_engine_main.exe",
-        "Release/matching_engine_main.exe", "Debug/matching_engine_main.exe"};
+        "build/Debug/matching_engine_main.exe"};
     for (const auto& c : candidates) {
         if (std::filesystem::exists(c)) return std::filesystem::absolute(c);
     }
