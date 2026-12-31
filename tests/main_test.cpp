@@ -5,6 +5,7 @@
 #include "events/log.hpp"
 #include "events/event.hpp"
 #include "gateway/queue.hpp"
+#include "cli.hpp"
 
 #include <gtest/gtest.h>
 #include <climits>
@@ -16,12 +17,6 @@
 #include <thread>
 #include <vector>
 #include <random>
-#ifdef _WIN32
-#include <windows.h>
-#else
-#include <unistd.h>
-#include <limits.h>
-#endif
 
 using namespace me;
 
@@ -504,56 +499,9 @@ TEST(EventTest, EventCountReasonable) {
 }
 
 // ---- CLI input handling (bug 6) ----
-namespace {
-std::filesystem::path exe_dir() {
-#ifdef _WIN32
-    char buf[MAX_PATH];
-    DWORD n = GetModuleFileNameA(NULL, buf, MAX_PATH);
-    if (n > 0 && n < MAX_PATH) return std::filesystem::path(buf).parent_path();
-    return std::filesystem::current_path();
-#else
-    char buf[4096];
-    ssize_t len = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
-    if (len != -1) { buf[len] = '\0'; return std::filesystem::path(buf).parent_path(); }
-    return std::filesystem::current_path();
-#endif
-}
-
-std::filesystem::path find_cli_binary() {
-    std::vector<std::filesystem::path> candidates;
-    auto ed = exe_dir();
-    candidates.push_back(ed / "matching_engine_main");
-    candidates.push_back(ed / "matching_engine_main.exe");
-    // also search current working directory relatives
-    candidates.push_back("matching_engine_main");
-    candidates.push_back("matching_engine_main.exe");
-    candidates.push_back("./matching_engine_main");
-    candidates.push_back("./matching_engine_main.exe");
-    candidates.push_back("build-ci/matching_engine_main");
-    candidates.push_back("build-ci/matching_engine_main.exe");
-    candidates.push_back("build/matching_engine_main");
-    candidates.push_back("build/matching_engine_main.exe");
-    candidates.push_back("../matching_engine_main");
-    candidates.push_back("../matching_engine_main.exe");
-    candidates.push_back("Release/matching_engine_main.exe");
-    candidates.push_back("Debug/matching_engine_main.exe");
-    candidates.push_back("./Release/matching_engine_main.exe");
-    candidates.push_back("./Debug/matching_engine_main.exe");
-    candidates.push_back("build/Release/matching_engine_main.exe");
-    candidates.push_back("build/Debug/matching_engine_main.exe");
-    for (const auto& c : candidates) {
-        if (std::filesystem::exists(c)) return std::filesystem::absolute(c);
-    }
-    return {};
-}
-}
-
 TEST(CliTest, RejectsBadSideAndSkipsBadLines) {
-    auto bin = find_cli_binary();
-    ASSERT_FALSE(bin.empty()) << "matching_engine_main not found; exe_dir=" << exe_dir();
     auto tmp_dir = std::filesystem::temp_directory_path();
     auto input = tmp_dir / "me_cli_bug6_input.csv";
-    auto output = tmp_dir / "me_cli_bug6_output.txt";
     {
         std::ofstream out(input);
         out << "side,price,qty\n";
@@ -562,15 +510,12 @@ TEST(CliTest, RejectsBadSideAndSkipsBadLines) {
         out << "sell,notanumber,3\n";
         out << "sell,10,3\n";
     }
-    std::string cmd = "\"" + bin.string() + "\" --orders \"" + input.string() +
-                      "\" > \"" + output.string() + "\" 2>&1";
-    int rc = std::system(cmd.c_str());
-    std::ifstream in(output);
-    std::stringstream ss;
-    ss << in.rdbuf();
-    std::string text = ss.str();
+    // capture stderr
+    std::ostringstream captured;
+    auto* old_buf = std::cerr.rdbuf(captured.rdbuf());
+    int rc = me::run_orders(input.string());
+    std::cerr.rdbuf(old_buf);
     std::filesystem::remove(input);
-    std::filesystem::remove(output);
     EXPECT_EQ(rc, 0);
-    EXPECT_NE(text.find("SKIP"), std::string::npos);
+    EXPECT_NE(captured.str().find("SKIP"), std::string::npos);
 }
