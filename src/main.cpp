@@ -5,10 +5,11 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 
 namespace {
 
-void print_trades(const std::vector<me::Trade>& trades, const std::string& symbol = "") {
+void print_trades(const std::vector<me::Trade>& trades, std::string_view symbol = {}) {
     for (const auto& t : trades) {
         std::cout << "TRADE";
         if (!symbol.empty()) std::cout << " symbol=" << symbol;
@@ -51,7 +52,7 @@ int run_feed(const std::string& file) {
     me::Order o;
     while (feed.next(o)) {
         auto r = router.submit(o);
-        print_trades(r.trades, o.symbol);
+        print_trades(r.trades, o.symbol.view());
         if (!r.accepted)
             std::cerr << "REJECTED symbol=" << o.symbol << " id=" << o.id
                       << " " << r.reject_reason << "\n";

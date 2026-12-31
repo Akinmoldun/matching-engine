@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cctype>
 #include <sstream>
+#include <stdexcept>
 #include <vector>
 
 namespace me {
@@ -66,7 +67,13 @@ bool CsvFeed::next(Order& out) {
         const std::string type = lower(f[2]);
 
         Order o;
-        o.symbol = f[0];
+        try {
+            o.symbol = f[0];
+        } catch (const std::invalid_argument&) {
+            ++skipped_;
+            error_ = "symbol is longer than 16 characters in line: " + t;
+            continue;
+        }
         if (side == "buy" || side == "b") o.side = Side::Buy;
         else if (side == "sell" || side == "s") o.side = Side::Sell;
         else {

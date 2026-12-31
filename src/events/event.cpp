@@ -9,7 +9,7 @@ void wu8(std::vector<uint8_t>& b, uint8_t v){ b.push_back(v); }
 void wu32(std::vector<uint8_t>& b, uint32_t v){ for(int i=0;i<4;i++) b.push_back((uint8_t)(v>>(i*8))); }
 
 // (helpers below use unsigned loop indexes to keep -Wsign-conversion clean)
-void wstr2(std::vector<uint8_t>& b, const std::string& s){
+void wstr2(std::vector<uint8_t>& b, std::string_view s){
     wu32(b, (uint32_t)s.size());
     for(char c: s) b.push_back((uint8_t)c);
 }
@@ -39,7 +39,7 @@ void write_order(std::vector<uint8_t>& b, const Order& o){
     wu64(b,o.ts);
     wu64(b,o.account_id);
     wi64(b,o.stop_price.value);
-    wstr2(b,o.symbol);
+    wstr2(b,o.symbol.view());
 }
 Order read_order(const std::vector<uint8_t>& b, size_t& off){
     Order o;
@@ -61,7 +61,7 @@ void write_trade(std::vector<uint8_t>& b, const Trade& t){
     wi64(b,t.price.value);
     wi64(b,t.qty.value);
     wu64(b,t.ts);
-    wstr2(b,t.symbol);
+    wstr2(b,t.symbol.view());
 }
 Trade read_trade(const std::vector<uint8_t>& b, size_t& off){
     Trade t;
