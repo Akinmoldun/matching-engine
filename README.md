@@ -1,1 +1,189 @@
-IyBtYXRjaGluZy1lbmdpbmUKClshW0NJXShodHRwczovL2dpdGh1Yi5jb20vQWtpbm1vbGR1bi9tYXRjaGluZy1lbmdpbmUvYWN0aW9ucy93b3JrZmxvd3MvY2kueW1sL2JhZGdlLnN2Zz9icmFuY2g9bWFpbildKGh0dHBzOi8vZ2l0aHViLmNvbS9Ba2lubW9sZHVuL21hdGNoaW5nLWVuZ2luZS9hY3Rpb25zL3dvcmtmbG93cy9jaS55bWwpCgpBIHByaWNlLXRpbWUgcHJpb3JpdHkgbGltaXQgb3JkZXIgYm9vayBhbmQgbWF0Y2hpbmcgZW5naW5lIHdyaXR0ZW4gaW4gQysrMTcuIEl0IGhhbmRsZXMgbGltaXQsIG1hcmtldCwgc3RvcCBhbmQgc3RvcC1saW1pdCBvcmRlcnMsIHJlY29yZHMgZXZlcnkgc3RhdGUgY2hhbmdlIGluIGFuIGFwcGVuZC1vbmx5IGV2ZW50IGxvZywgcmVidWlsZHMgYm9vayBzdGF0ZSBieSByZXBsYXksIGFuZCBydW5zIG1hbnkgaW5zdHJ1bWVudHMgaW4gcGFyYWxsZWwgd2l0aCBvbmUgYm9vayBwZXIgc3ltYm9sLgoKVGhpcyBpcyB0aGUgdHJhZGluZy1zaWRlIHNpYmxpbmcgb2YgbXkgW0xlZGdlclhdKGh0dHBzOi8vZ2l0aHViLmNvbS9Ba2lubW9sZHVuL0xlZGdlclgpIHByb2plY3QuIExlZGdlclggbW92ZXMgYW5kIHJlY29yZHMgbW9uZXkuIFRoaXMgZW5naW5lIG1hdGNoZXMgb3JkZXJzIGFuZCByZWNvcmRzIGZpbGxzLgoKIyMgV2hlcmUgdGhpcyBjb21lcyBmcm9tOiB0aGUgTGVkZ2VyWCBsaW5rCgpJIGJ1aWx0IFtMZWRnZXJYXShodHRwczovL2dpdGh1Yi5jb20vQWtpbm1vbGR1bi9MZWRnZXJYKSBmaXJzdDogYSBkb3VibGUtZW50cnkgZmluYW5jaWFsIGxlZGdlciBBUEkgaW4gSmF2YSB3aXRoIGRldGVybWluaXN0aWMgbG9ja2luZywgYW4gYXBwZW5kLW9ubHkgZXZlbnQgbG9nIGFuZCBleHBsaWNpdCBkZXNpZ24gZGVjaXNpb25zIGluIGBERUNJU0lPTlMubWRgLiBTZXZlcmFsIGlkZWFzIGZyb20gdGhhdCBwcm9qZWN0IGFyZSByZXVzZWQgaGVyZToKCnwgSWRlYSB8IEluIExlZGdlclggfCBJbiB0aGlzIGVuZ2luZSB8CnwtLS18LS0tfC0tLXwKfCBFeGFjdCBtb25leSB8IGBhbW91bnRNaW5vcmAgYXMgYGxvbmdgIHBsdXMgYW4gSVNPLTQyMTcgY3VycmVuY3kgY29kZTsgbm8gZmxvYXRpbmcgcG9pbnQgaW4gbW9uZXkgcGF0aHMgfCBgTW9uZXlgIHVzZXMgYGludDY0X3RgIG1pbm9yIHVuaXRzIHBsdXMgYSAzLWxldHRlciBjdXJyZW5jeSBjb2RlOyBgUHJpY2VgIGFuZCBgUXVhbnRpdHlgIGFyZSBpbnRlZ2VyIHRpY2tzIHwKfCBBcHBlbmQtb25seSBoaXN0b3J5IHwgYGxlZGdlcl9ldmVudHNgIGFuZCBgYXVkaXRfbG9nYCBzdG9yZSBldmVyeSBjaGFuZ2UgfCBgRXZlbnRMb2dgIHN0b3JlcyBhY2NlcHRlZCwgcmVqZWN0ZWQsIGNhbmNlbGxlZCwgcmVwbGFjZWQsIHRyaWdnZXJlZCBhbmQgdHJhZGUgZXZlbnRzIHwKfCBTdGF0ZSBmcm9tIGhpc3RvcnkgfCBBdWRpdCBhbmQgcmVjb25jaWxpYXRpb24gcmVhZCB0aGUgZXZlbnQgaGlzdG9yeSB8IGBFdmVudExvZzo6cmVwbGF5KClgIHJlYnVpbGRzIHRoZSBvcmRlciBib29rIGZyb20gdGhlIGxvZyB8CnwgRG9jdW1lbnRlZCB0cmFkZS1vZmZzIHwgYERFQ0lTSU9OUy5tZGAgYW5kIFJFQURNRSB0cmFkZS1vZmYgc2VjdGlvbiB8IERlc2lnbiBkZWNpc2lvbnMgYmVsb3csIHBsdXMgYSBzaW1wbGUgYXJjaGl0ZWN0dXJlIHwKfCBTYWZlIGFyaXRobWV0aWMgfCBEYXRhYmFzZSBjb25zdHJhaW50cyBhbmQgY2hlY2tlZCBvcGVyYXRpb25zIHwgYGNoZWNrZWRfbXVsYCBkZXRlY3RzIG92ZXJmbG93IHdpdGggYSBwb3J0YWJsZSBmYWxsYmFjayB8CgpUaGUgZW5naW5lIGRvZXMgbm90IGRlcGVuZCBvbiBMZWRnZXJYLiBJdCBhcHBsaWVzIHRoZSBzYW1lIG1pbmRzZXQgdG8gYSBkaWZmZXJlbnQgcHJvYmxlbToga2VlcCBtb25leSBleGFjdCwga2VlcCBhIGZ1bGwgYXVkaXQgdHJhaWwsIGFuZCBtYWtlIGNob2ljZXMgZXhwbGljaXQuCgojIyBGZWF0dXJlcwoKLSAqKlByaWNlLXRpbWUgcHJpb3JpdHkgbWF0Y2hpbmcqKjogYmVzdCBwcmljZSBmaXJzdCwgRklGTyBpbnNpZGUgYSBwcmljZSBsZXZlbC4KLSAqKk9yZGVyIHR5cGVzKio6IGxpbWl0LCBtYXJrZXQsIHN0b3AgKHN0b3AtbWFya2V0KSBhbmQgc3RvcC1saW1pdC4KLSAqKk9yZGVyIGxpZmVjeWNsZSoqOiBwcm9jZXNzLCBjYW5jZWwsIHJlcGxhY2UuIFJlcGxhY2UgY2FuY2VscyBhbmQgcmUtYWRkcywgc28gdGhlIG9yZGVyIGtlZXBzIGl0cyBJRCBidXQgbG9zZXMgdGltZSBwcmlvcml0eS4gUmVwbGFjZSBhbHNvIHdvcmtzIG9uIHdhaXRpbmcgc3RvcCBvcmRlcnMuCi0gKipFdmVudCBsb2cqKjogYXBwZW5kLCBzZXJpYWxpemUsIGRlc2VyaWFsaXplLCByZXBsYXkuIEVhY2ggZXZlbnQgaGFzIGEgbW9ub3RvbmljIHNlcXVlbmNlIG51bWJlci4gYGNvbXBhY3RfbG9nKClgIHJld3JpdGVzIHRoZSBsb2cgYXMgb25lIGFjY2VwdCBwZXIgcmVzdGluZyBvciB3YWl0aW5nIG9yZGVyLgotICoqU2VsZi10cmFkZSBwcmV2ZW50aW9uKio6IGFuIG9wdC1pbiBgRW5naW5lYCBwb2xpY3kgKGBBbGxvd2AsIGBDYW5jZWxSZXN0aW5nYCwgYFJlamVjdEluY29taW5nYCkgYWN0cyBvbiBub24temVybyBgYWNjb3VudF9pZGAgdmFsdWVzLgotICoqTXVsdGktaW5zdHJ1bWVudCBzaGFyZGluZyoqOiBgU2hhcmRlZEVuZ2luZWAgcm91dGVzIGVhY2ggb3JkZXIgdG8gdGhlIGJvb2sgZm9yIGl0cyBzeW1ib2wuIEVhY2ggaW5zdHJ1bWVudCBoYXMgaXRzIG93biBib29rIGFuZCBpdHMgb3duIGxvY2suCi0gKipUZXh0IG1hcmtldC1kYXRhIGZlZWQqKjogYENzdkZlZWRgIHJlYWRzIG9yZGVyIG1lc3NhZ2VzIGZyb20gYSBDU1Ygc3RyZWFtIGFuZCByb3V0ZXMgdGhlbSBpbnRvIHRoZSBzaGFyZGVkIGVuZ2luZS4KLSAqKlRocmVhZC1zYWZlIGlucHV0IHF1ZXVlKio6IGBUaHJlYWRTYWZlUXVldWVgIGxldHMgcHJvZHVjZXIgdGhyZWFkcyBoYW5kIG9yZGVycyB0byB0aGUgZW5naW5lLgotICoqU3RyaWN0IHdhcm5pbmdzKio6IEdDQyBhbmQgQ2xhbmcgYnVpbGQgd2l0aCBgLVdhbGwgLVdleHRyYSAtV3BlZGFudGljIC1Xc2hhZG93IC1XY29udmVyc2lvbiAtV3NpZ24tY29udmVyc2lvbmA7IE1TVkMgYnVpbGRzIHdpdGggYC9XNCAvcGVybWlzc2l2ZS0gL3V0Zi04YC4KLSAqKkNJKio6IEdpdEh1YiBBY3Rpb25zIGJ1aWxkcyBhbmQgcnVucyBgY3Rlc3RgIGluIFJlbGVhc2Ugb24gTGludXggYW5kIFdpbmRvd3MuCgojIyBQcm9qZWN0IGxheW91dAoKYGBgdGV4dAppbmNsdWRlLwogIG1vbmV5L21vbmV5LmhwcCAgICAgICAgTW9uZXksIFByaWNlLCBRdWFudGl0eSwgY2hlY2tlZF9tdWwKICBvcmRlci9vcmRlci5ocHAgICAgICAgIE9yZGVyLCBUcmFkZSwgU3ltYm9sLCBTaWRlLCBPcmRlclR5cGUKICBib29rL3ByaWNlX2xldmVsLmhwcCAgIFByaWNlTGV2ZWwgKEZJRk8gZGVxdWUsIHRvdGFsIHF0eSkKICBib29rL29yZGVyX2Jvb2suaHBwICAgIE9yZGVyQm9vayAocHJpY2UgbWFwcyArIG9yZGVyIGluZGV4KQogIG1hdGNoaW5nL2VuZ2luZS5ocHAgICAgbWF0Y2hfb3JkZXIsIHZhbGlkX29yZGVyLCBFbmdpbmUgKGxpZmVjeWNsZSwgc3RvcHMsIGV2ZW50cykKICBldmVudHMvZXZlbnQuaHBwICAgICAgIEV2ZW50IHR5cGVzIGFuZCBwYXlsb2FkcwogIGV2ZW50cy9sb2cuaHBwICAgICAgICAgRXZlbnRMb2cgKGFwcGVuZCwgcmVwbGF5LCBzZXJpYWxpemUpCiAgZ2F0ZXdheS9xdWV1ZS5ocHAgICAgICBUaHJlYWRTYWZlUXVldWUKICBlbmdpbmUvc2hhcmRlZF9lbmdpbmUuaHBwICBTaGFyZGVkRW5naW5lIChvbmUgYm9vayBwZXIgc3ltYm9sKQogIGZlZWQvY3N2X2ZlZWQuaHBwICAgICAgQ3N2RmVlZCAoQ1NWIG1hcmtldC1kYXRhIGZlZWQgYWRhcHRlcikKc3JjLyAgICAgICAgICAgICAgICAgICAgIGltcGxlbWVudGF0aW9ucyBvZiB0aGUgaGVhZGVycyBhYm92ZSArIG1haW4uY3BwIChDTEkpCnRlc3RzLyouY3BwICAgICAgICAgICAgICA4MSBHb29nbGVUZXN0IGNhc2VzCmJlbmNoZXMvYmVuY2hfbWFpbi5jcHAgICBHb29nbGUgQmVuY2htYXJrIGNhc2VzCmRhdGEvc2FtcGxlX2ZlZWQuY3N2ICAgICBzYW1wbGUgZmVlZCBmaWxlIGZvciB0aGUgQ0xJCkNNYWtlTGlzdHMudHh0ICAgICAgICAgICBidWlsZCwgdGVzdHMsIGJlbmNobWFya3MsIHdhcm5pbmcgZmxhZ3MKLmdpdGh1Yi93b3JrZmxvd3MvY2kueW1sIExpbnV4ICsgV2luZG93cyBSZWxlYXNlIENJCmBgYAoKIyMgQnVpbGQsIHRlc3QgYW5kIGJlbmNobWFyawoKWW91IG5lZWQgQ01ha2UgMy4yMCsgYW5kIGEgQysrMTcgY29tcGlsZXIuIENNYWtlIGRvd25sb2FkcyBHb29nbGVUZXN0IGFuZCBHb29nbGUgQmVuY2htYXJrIHdpdGggYEZldGNoQ29udGVudGAuCgpgYGBiYXNoCmNtYWtlIC1TIC4gLUIgYnVpbGQKY21ha2UgLS1idWlsZCBidWlsZApjdGVzdCAtLXRlc3QtZGlyIGJ1aWxkIC0tb3V0cHV0LW9uLWZhaWx1cmUKLi9idWlsZC9tYXRjaGluZ19lbmdpbmVfYmVuY2gKYGBgCgpUaGUgZGVmYXVsdCBidWlsZCB0eXBlIGlzIFJlbGVhc2UuIE9uIGEgbXVsdGktY29uZmlnIGdlbmVyYXRvciwgc3VjaCBhcyBWaXN1YWwgU3R1ZGlvLCBwYXNzIGAtLWNvbmZpZyBSZWxlYXNlYCB0byB0aGUgYnVpbGQgYW5kIGAtQyBSZWxlYXNlYCB0byBgY3Rlc3RgLgoKIyMgVXNpbmcgdGhlIENMSQoKYGBgYmFzaAojIEJ1aWx0LWluIGRlbW8KLi9idWlsZC9tYXRjaGluZ19lbmdpbmVfbWFpbgoKIyBTaW1wbGUgc2luZ2xlLWluc3RydW1lbnQgQ1NWOiBzaWRlLHByaWNlLHF0eVssaWRdCi4vYnVpbGQvbWF0Y2hpbmdfZW5naW5lX21haW4gLS1vcmRlcnMgb3JkZXJzLmNzdgoKIyBNYXJrZXQtZGF0YSBmZWVkIHdpdGggc3ltYm9scyBhbmQgc3RvcCBvcmRlcnMKLi9idWlsZC9tYXRjaGluZ19lbmdpbmVfbWFpbiAtLWZlZWQgZGF0YS9zYW1wbGVfZmVlZC5jc3YKYGBgCgojIyMgRmVlZCBmb3JtYXQKCk9uZSBvcmRlciBwZXIgbGluZToKCmBgYHRleHQKc3ltYm9sLHNpZGUsdHlwZSxwcmljZSxxdHlbLHN0b3BfcHJpY2VdWyxpZF0KYGBgCgotIGBzaWRlYDogYGJ1eWAgb3IgYHNlbGxgCi0gYHR5cGVgOiBgbGltaXRgLCBgbWFya2V0YCwgYHN0b3BgLCBgc3RvcGxpbWl0YCAoYWxzbyBgc3RvcC1saW1pdGApCi0gYHByaWNlYCwgYHF0eWAsIGBzdG9wX3ByaWNlYDogaW50ZWdlciB0aWNrcwotIGBzeW1ib2xgOiB1cCB0byAxNiBieXRlcy4gTG9uZ2VyIHN5bWJvbHMgYXJlIHNraXBwZWQgYW5kIGNvdW50ZWQgYXMgYmFkIGxpbmVzLgotIGBpZGA6IG9wdGlvbmFsLiBJZiBtaXNzaW5nLCB0aGUgZmVlZCBhc3NpZ25zIHRoZSBuZXh0IElELgotIEJsYW5rIGxpbmVzLCBsaW5lcyBzdGFydGluZyB3aXRoIGAjYCwgYW5kIGEgaGVhZGVyIGxpbmUgc3RhcnRpbmcgd2l0aCBgc3ltYm9sLGAgYXJlIHNraXBwZWQuCi0gQmFkIGxpbmVzIGFyZSBza2lwcGVkIGFuZCBjb3VudGVkLiBUaGUgQ0xJIHByaW50cyBhIHN1bW1hcnkgd2hlbiBhIGZpbGUgY29udGFpbnMgYmFkIGxpbmVzLgoKIyMgTWF0Y2hpbmcgcnVsZXMKCi0gKipQcmljZS10aW1lIHByaW9yaXR5Kio6IGFuIGluY29taW5nIG9yZGVyIG1hdGNoZXMgdGhlIGJlc3Qgb3Bwb3NpdGUgcHJpY2UgZmlyc3QuIEluc2lkZSBvbmUgcHJpY2UgbGV2ZWwsIG9sZGVyIG9yZGVycyBtYXRjaCBmaXJzdC4KLSAqKlRyYWRlIHByaWNlKio6IHRoZSByZXN0aW5nIG9yZGVyJ3MgcHJpY2UuCi0gKipMaW1pdCBvcmRlcioqOiBtYXRjaGVzIHdoaWxlIHRoZSBvcHBvc2l0ZSBiZXN0IHByaWNlIGNyb3NzZXMgaXRzIGxpbWl0LiBBIHJlbWFpbmRlciByZXN0cyBpbiB0aGUgYm9vay4KLSAqKk1hcmtldCBvcmRlcioqOiBtYXRjaGVzIGF0IGFueSBwcmljZS4gQSByZW1haW5kZXIgaXMgY2FuY2VsbGVkIGFuZCBsb2dnZWQgYXMgYE9yZGVyQ2FuY2VsbGVkYC4KLSAqKlN0b3Agb3JkZXIqKiAoc3RvcC1tYXJrZXQpOiB3YWl0cyBvdXRzaWRlIHRoZSBib29rIHVudGlsIGl0IHRyaWdnZXJzLiBBIGJ1eSBzdG9wIHRyaWdnZXJzIHdoZW4gYSB0cmFkZSBwcmludHMgYXQgb3IgYWJvdmUgaXRzIHN0b3AgcHJpY2UsIG9yIHdoZW4gdGhlIGJlc3QgYXNrIGlzIGF0IG9yIGFib3ZlIGl0cyBzdG9wIHByaWNlLiBBIHNlbGwgc3RvcCB0cmlnZ2VycyB3aGVuIGEgdHJhZGUgcHJpbnRzIGF0IG9yIGJlbG93IGl0cyBzdG9wIHByaWNlLCBvciB3aGVuIHRoZSBiZXN0IGJpZCBpcyBhdCBvciBiZWxvdyBpdHMgc3RvcCBwcmljZS4gSXQgdGhlbiBiZWNvbWVzIGEgbWFya2V0IG9yZGVyIGFuZCBtYXRjaGVzLgotICoqU3RvcC1saW1pdCBvcmRlcioqOiB1c2VzIHRoZSBzYW1lIHRyaWdnZXIgcnVsZSwgdGhlbiBiZWNvbWVzIGEgbGltaXQgb3JkZXIgYXQgaXRzIGxpbWl0IHByaWNlLgotICoqU3RvcCBjYXNjYWRlKio6IHdoZW4gYSB0cmlnZ2VyZWQgc3RvcCBvcmRlciBjYXVzZXMgbmV3IHRyYWRlcywgdGhvc2UgdHJhZGVzIGNhbiB0cmlnZ2VyIG1vcmUgc3RvcHMuIFRoZSBlbmdpbmUgZHJhaW5zIHRoaXMgcXVldWUgdW50aWwgbm8gc3RvcCBpcyBsZWZ0IHRvIHRyaWdnZXIuCi0gKipVbnRyaWdnZXJlZCBzdG9wcyoqIHN0YXkgb3V0IG9mIHRoZSBvcmRlciBib29rLiBZb3UgY2FuIGNhbmNlbCBvciByZXBsYWNlIHRoZW0uIFJlcGxhY2UgZ2l2ZXMgdGhlIHN0b3Agb3JkZXIgYSBuZXcgbGltaXQgcHJpY2UsIHF1YW50aXR5IGFuZCB0aW1lc3RhbXA7IHRoZSBzdG9wIHByaWNlIHN0YXlzIHRoZSBzYW1lLgotICoqU3RvcCB0cmlnZ2VyIHRpbWluZyoqOiBxdW90ZSB0cmlnZ2VycyBhcmUgY2hlY2tlZCBhZnRlciBhbiBvcmRlciBpcyBwcm9jZXNzZWQgb3IgcmVwbGFjZWQuIFBsYWNpbmcgYSBzdG9wIG9yZGVyIGRvZXMgbm90IHRyaWdnZXIgaXQgYnkgaXRzZWxmLCBldmVuIHdoZW4gdGhlIHF1b3RlIGFscmVhZHkgdG91Y2hlcyB0aGUgc3RvcCBwcmljZS4gQSBsYXRlciB0cmFkZSBvciBvcmRlciBldmVudCB3aWxsIHRyaWdnZXIgaXQuCi0gKipTZWxmLXRyYWRlcyoqIGFyZSBhbGxvd2VkIGJ5IGRlZmF1bHQuIFNldCBgU2VsZlRyYWRlUG9saWN5OjpDYW5jZWxSZXN0aW5nYCB0byBjYW5jZWwgcmVzdGluZyBvcmRlcnMgd2l0aCB0aGUgc2FtZSBub24temVybyBhY2NvdW50LCBvciBgU2VsZlRyYWRlUG9saWN5OjpSZWplY3RJbmNvbWluZ2AgdG8gcmVqZWN0IHRoZSBpbmNvbWluZyBvcmRlciB3aXRoIHJlYXNvbiBgc2VsZi10cmFkZSBwcmV2ZW50ZWRgLiBBY2NvdW50IGAwYCBtZWFucyBubyBhY2NvdW50IGFuZCBuZXZlciB0cmlnZ2VycyBzZWxmLXRyYWRlIHByZXZlbnRpb24uCi0gKipEdXBsaWNhdGUgSURzKiogYXJlIHJlamVjdGVkIHdoaWxlIHRoZSBvcmRlciBpcyByZXN0aW5nIG9yIHdhaXRpbmcgYXMgYSBzdG9wLgoKIyMgRXZlbnQgbG9nIGFuZCByZXBsYXkKCkV2ZXJ5IGFjY2VwdGVkIG9wZXJhdGlvbiB3cml0ZXMgZXZlbnRzIGluIG9yZGVyOiBgT3JkZXJBY2NlcHRlZGAsIGBUcmFkZUV4ZWN1dGVkYCwgYE9yZGVyQ2FuY2VsbGVkYCwgYE9yZGVyUmVwbGFjZWRgLCBgU3RvcFRyaWdnZXJlZGAgYW5kIGBPcmRlclJlamVjdGVkYC4gVHJhZGUgZXZlbnRzIGNhcnJ5IHRoZSBmaWxsIHByaWNlLCBxdWFudGl0eSBhbmQgYm90aCBvcmRlciBJRHMuCgpgRXZlbnRMb2c6OnJlcGxheSgpYCBzdGFydHMgZnJvbSBhbiBlbXB0eSBib29rIGFuZCByZS1hcHBsaWVzIGFjY2VwdGVkIG9yZGVycywgdHJpZ2dlcmVkIHN0b3BzIGFuZCBjYW5jZWxzLiBUaGlzIHJlYnVpbGRzIHRoZSBvcmRlciBib29rIHN0YXRlLiBVbnRyaWdnZXJlZCBzdG9wIG9yZGVycyBhcmUgbm90IHBhcnQgb2YgdGhlIHJlcGxheWVkIGJvb2sgYmVjYXVzZSB0aGV5IHdlcmUgbmV2ZXIgaW4gdGhlIGJvb2suCgpUaGUgbG9nIGNhbiBiZSBzZXJpYWxpemVkIHRvIGJ5dGVzIGFuZCBsb2FkZWQgYmFjay4gUmVwbGF5IG9mIGEgbG9hZGVkIGxvZyBnaXZlcyB0aGUgc2FtZSBib29rLgoKYEVuZ2luZTo6Y29tcGFjdF9sb2coKWAgcmVwbGFjZXMgdGhlIGxvZyB3aXRoIG9uZSBgT3JkZXJBY2NlcHRlZGAgZXZlbnQgcGVyIHJlc3RpbmcgYm9vayBvcmRlciBhbmQgcGVyIHdhaXRpbmcgc3RvcCBvcmRlciwgaW4gdGltZXN0YW1wIG9yZGVyLiBSZXBsYXkgb2YgdGhlIGNvbXBhY3RlZCBsb2cgZ2l2ZXMgdGhlIHNhbWUgYm9vayBhbmQgdGhlIHNhbWUgcmVtYWluaW5nIHF1YW50aXRpZXMuIE9sZGVyIHRyYWRlIGFuZCBjYW5jZWwgZXZlbnRzIGFyZSByZW1vdmVkLCBzbyB0cmFkZSBoaXN0b3J5IGlzIG5vdCBrZXB0IGFmdGVyIGNvbXBhY3Rpb24uCgojIyBNdWx0aS1pbnN0cnVtZW50IHNoYXJkaW5nCgpgU2hhcmRlZEVuZ2luZWAga2VlcHMgb25lIGBFbmdpbmVgIHBlciBzeW1ib2w6CgpgYGBjcHAKU2hhcmRlZEVuZ2luZSByb3V0ZXI7CnJvdXRlci5zdWJtaXQob3JkZXIpOyAgICAgICAgICAvLyByb3V0ZXMgYnkgb3JkZXIuc3ltYm9sCnJvdXRlci5iZXN0X2JpZCgiQUFQTCIpOwpyb3V0ZXIuYmVzdF9hc2soIkFBUEwiKTsKcm91dGVyLmluc3RydW1lbnRfY291bnQoKTsKYGBgCgotIEVhY2ggc3ltYm9sIGhhcyBpdHMgb3duIGxvY2sgYW5kIGl0cyBvd24gdGhyZWFkLXNhZmUgYm9vaywgc28gZGlmZmVyZW50IHN5bWJvbHMgZG8gbm90IGJsb2NrIGVhY2ggb3RoZXIuCi0gT3JkZXJzIGZvciB0aGUgc2FtZSBzeW1ib2wgdXNlIHRoZSBzYW1lIHNoYXJkIGFuZCBrZWVwIEZJRk8gb3JkZXIuCi0gVGhlIG1hcCBvZiBzeW1ib2xzIGlzIGxvY2tlZCBvbmx5IHRvIGZpbmQgb3IgY3JlYXRlIGEgc2hhcmQuCi0gVGhlIHNoYXJkIG1hcCBpcyBrZXllZCBieSBgU3ltYm9sYCwgc28gcm91dGluZyBjb21wYXJlcyBhIGZpeGVkIDE2LWJ5dGUgdmFsdWUgYW5kIGRvZXMgbm90IGFsbG9jYXRlLgoKIyMgTWFya2V0LWRhdGEgZmVlZAoKYENzdkZlZWRgIGlzIGEgdGV4dCBmZWVkIGFkYXB0ZXIuIEl0IHR1cm5zIENTViBsaW5lcyBmcm9tIGFueSBgc3RkOjppc3RyZWFtYCAoYSBmaWxlIG9yIHN0ZGluKSBpbnRvIGBPcmRlcmAgbWVzc2FnZXMuIFRoZSBDTEkgYC0tZmVlZGAgbW9kZSBwaXBlcyB0aGVtIGludG8gYSBgU2hhcmRlZEVuZ2luZWAgYW5kIHByaW50cyB0cmFkZXMgYW5kIGZpbmFsIHRvcC1vZi1ib29rIHBlciBzeW1ib2wuIFNlZSBgZGF0YS9zYW1wbGVfZmVlZC5jc3ZgLgoKVGhpcyBpcyBhIGZpbGUgb3Igc3RyZWFtIGFkYXB0ZXIsIG5vdCBhIGxpdmUgZXhjaGFuZ2UgcHJvdG9jb2wuIEJpbmFyeSBleGNoYW5nZSBwcm90b2NvbHMgc3VjaCBhcyBJVENILCBPVUNIIG9yIEZJWCBhcmUgbGlzdGVkIHVuZGVyIGZ1dHVyZSB3b3JrLgoKIyMgRGVzaWduIGRlY2lzaW9ucyBhbmQgdHJhZGUtb2ZmcwoKLSAqKk1vbmV5IGFzIGludGVnZXIgbWlub3IgdW5pdHMqKjogYFByaWNlYCBhbmQgYFF1YW50aXR5YCBob2xkIGBpbnQ2NF90YCB0aWNrcy4gTm8gZmxvYXRpbmcgcG9pbnQgdG91Y2hlcyBtb25leS4gYGNoZWNrZWRfbXVsYCBpcyBwcm92aWRlZCBhcyBhIGhlbHBlciBmb3IgY2FsbGVycyBhbmQgcmV0dXJucyBgc3RkOjpudWxsb3B0YCBvbiBvdmVyZmxvdywgYnV0IHRoZSBlbmdpbmUgaXRzZWxmIGRvZXMgbm90IG11bHRpcGx5IHByaWNlcyBvciBxdWFudGl0aWVzLCBzbyBpdCBpcyBub3Qgb24gdGhlIG1hdGNoaW5nIGhvdCBwYXRoLiBHQ0MgYW5kIENsYW5nIHVzZSBgX19pbnQxMjhgOyBNU1ZDIHVzZXMgYSBwb3J0YWJsZSBib3VuZHMgY2hlY2suCi0gKipJbmxpbmUgZml4ZWQtc2l6ZSBzeW1ib2wqKjogYE9yZGVyYCBhbmQgYFRyYWRlYCBzdG9yZSBhIGBTeW1ib2xgIHdpdGggYSAxNi1ieXRlIHplcm8tcGFkZGVkIGJ1ZmZlciwgbm90IGEgYHN0ZDo6c3RyaW5nYC4gQ29weWluZyBhbiBvcmRlciBvciB0cmFkZSBpcyBhIHBsYWluIDE2LWJ5dGUgY29weSB3aXRoIG5vIGFsbG9jYXRpb24gb3Igc3RyaW5nIGJvb2trZWVwaW5nLiBgU2hhcmRlZEVuZ2luZWAga2V5cyBpdHMgc2hhcmQgbWFwIGJ5IGBTeW1ib2xgLCBzbyByb3V0aW5nIHN0YXlzIHBlciBzeW1ib2wuIFN5bWJvbHMgbG9uZ2VyIHRoYW4gMTYgYnl0ZXMgdGhyb3cgYHN0ZDo6aW52YWxpZF9hcmd1bWVudGAgaW5zdGVhZCBvZiBiZWluZyB0cnVuY2F0ZWQ7IGBDc3ZGZWVkYCBza2lwcyBzdWNoIGxpbmVzIGFuZCBjb3VudHMgdGhlbS4KLSAqKlF1b3RlIHRyaWdnZXJzIHVzZSB0aGUgdG9wIG9mIGJvb2sqKjogYSBidXkgc3RvcCBmaXJlcyBvbiBgYmVzdF9hc2sgPj0gc3RvcF9wcmljZWAsIGFuZCBhIHNlbGwgc3RvcCBmaXJlcyBvbiBgYmVzdF9iaWQgPD0gc3RvcF9wcmljZWAuIFRoZSB0cmlnZ2VyIGlzIGV2YWx1YXRlZCBhZnRlciBvcmRlciBwcm9jZXNzaW5nIGFuZCByZXBsYWNlLCBub3Qgd2hlbiB0aGUgc3RvcCBpcyBwbGFjZWQuIFRoaXMgcHJldmVudHMgYSBzdG9wIGZyb20gZmlyaW5nIG9uIHRoZSBzYW1lIGJvb2sgc3RhdGUgdGhhdCBleGlzdGVkIHdoZW4gaXQgYXJyaXZlZCwgYnV0IGl0IGFsc28gbWVhbnMgYSBzdG9wIHBsYWNlZCB3aGlsZSB0aGUgcXVvdGUgaXMgYWxyZWFkeSB0aHJvdWdoIGl0cyBwcmljZSB3YWl0cyBmb3IgdGhlIG5leHQgZXZlbnQuCi0gKipTZWxmLXRyYWRlIHByZXZlbnRpb24gaXMgb3B0LWluKio6IHRoZSBkZWZhdWx0IGlzIGBBbGxvd2AsIHdoaWNoIGtlZXBzIHRoZSBvbGQgYmVoYXZpb3IuIGBDYW5jZWxSZXN0aW5nYCBsb2dzIGFuIGBPcmRlckNhbmNlbGxlZGAgZm9yIGVhY2ggc2FtZS1hY2NvdW50IHJlc3Rpbmcgb3JkZXIgaXQgcmVtb3Zlcywgc28gcmVwbGF5IHN0YXlzIGNvcnJlY3QuIGBSZWplY3RJbmNvbWluZ2AgY2hlY2tzIGluY29taW5nIG5vbi1zdG9wIG9yZGVycyBhbmQgbG9ncyBgT3JkZXJSZWplY3RlZGA7IG9yZGVycyBjcmVhdGVkIGJ5IGEgc3RvcCB0cmlnZ2VyIHNraXAgdGhhdCBjaGVjaywgYnV0IGBDYW5jZWxSZXN0aW5nYCBzdGlsbCBhcHBsaWVzIHRvIHRoZW0uCi0gKipDb21wYWN0aW9uIGRyb3BzIGhpc3RvcnkqKjogYGNvbXBhY3RfbG9nKClgIGtlZXBzIG9ubHkgY3VycmVudCBzdGF0ZSwgbm90IHRoZSBwYXRoIHRoYXQgYnVpbHQgaXQuIFRoZSBjb3N0IGlzIGxvc3Mgb2Ygb2xkIHRyYWRlIGFuZCBjYW5jZWwgZXZlbnRzOyB0aGUgYmVuZWZpdCBpcyBhIHNtYWxsZXIgbG9nLgotICoqT25lIHNpbmdsZS10aHJlYWRlZCBlbmdpbmUgcGVyIGluc3RydW1lbnQsIHNoYXJkZWQgYnkgc3ltYm9sKio6IGEgc2luZ2xlLXRocmVhZGVkIGJvb2sgaXMgc2ltcGxlIGFuZCBmYXN0LiBDcm9zcy1pbnN0cnVtZW50IHBhcmFsbGVsaXNtIGNvbWVzIGZyb20gc2hhcmRpbmcsIG5vdCBmcm9tIGxvY2tzIGluc2lkZSB0aGUgYm9vay4gVGhlIGNvc3QgaXMgb25lIGxvY2sgcGVyIHNoYXJkIG9uIGBzdWJtaXRgIGFuZCBubyBjcm9zcy1pbnN0cnVtZW50IGF0b21pYyBzbmFwc2hvdC4KLSAqKkV2ZW50IGxvZyBhcyB0aGUgc291cmNlIG9mIHRydXRoKio6IHJlcGxheSBnaXZlcyBhdWRpdCBhbmQgcmVjb3ZlcnkuIFRoZSBjb3N0IGlzIG1lbW9yeSBmb3IgdGhlIGxvZywgd2hpY2ggZ3Jvd3Mgd2l0aCBldmVyeSBldmVudC4gU25hcHNob3RzIHdvdWxkIGJlIHRoZSBuZXh0IHN0ZXAgZm9yIGxvbmctcnVubmluZyBib29rcy4KLSAqKlJlcGxhY2UgPSBjYW5jZWwgKyByZS1hZGQqKjoga2VlcHMgb25lIElEIGJ1dCBsb3NlcyB0aW1lIHByaW9yaXR5LiBUaGlzIGlzIHNpbXBsZSBhbmQgbWF0Y2hlcyB0aGUgY29tbW9uIGV4Y2hhbmdlIHJ1bGUuCi0gKipTdG9wIG9yZGVycyBoZWxkIG91dHNpZGUgdGhlIGJvb2sqKjogc3RvcHMgZG8gbm90IGFkZCBsaXF1aWRpdHkgdW50aWwgdHJpZ2dlcmVkLiBVbnRyaWdnZXJlZCBzdG9wcyBhcmUgbm90IHJlYnVpbHQgYnkgYHJlcGxheSgpYCwgb25seSB0aGUgYm9vayBpcy4KLSAqKk1hcmtldCByZW1haW5kZXIgY2FuY2VsbGVkKio6IGEgbWFya2V0IG9yZGVyIG5ldmVyIHJlc3RzLiBUaGUgY2FuY2VsIGlzIGxvZ2dlZCBzbyB0aGUgbG9nIHNob3dzIHdoZXJlIHRoZSBxdWFudGl0eSB3ZW50LgotICoqTm90ZSBvbiBxdWFudGl0eSoqOiBhIHBhcnRpYWxseSBmaWxsZWQgbGltaXQgb3JkZXIgdGhhdCByZXN0cyBrZWVwcyBgb3JpZ2luYWxfcXR5YCBlcXVhbCB0byB0aGUgZnVsbCBpbmNvbWluZyBxdWFudGl0eS4gSXRzIGBxdHlgIGlzIHRoZSByZW1haW5kZXIuIFRoaXMga2VlcHMgYXVkaXQgZGF0YSBjb21wbGV0ZS4KCiMjIEJlbmNobWFya3MKCkJlbmNobWFyayB0aW1lcyBpbmNsdWRlIHNldHVwIHRpbWUgKG9yZGVyIGNvbnN0cnVjdGlvbiBhbmQgaW5zZXJ0aW9uIGludG8gdGhlIGJvb2sgd2hlcmUgYXBwbGljYWJsZSkuCgpSZWxlYXNlIGJ1aWxkIG9uIGEgc2hhcmVkIDItY29yZSBWTS4gVGltZXMgdmFyeSBiZXR3ZWVuIHJ1bnMgb24gdGhpcyBWTSwgc28gZWFjaCByb3cgZ2l2ZXMgdGhlIHJhbmdlIHNlZW4gYWNyb3NzIHNldmVyYWwgcnVucy4gUnVuIGBtYXRjaGluZ19lbmdpbmVfYmVuY2hgIHRvIHJlcHJvZHVjZS4KCnwgQmVuY2htYXJrIHwgVGltZSB8CnwtLS18LS0tfAp8IEFkZCBvcmRlciAoZW1wdHkgYm9vaykgfCB+MjMwLTI2MCBucyB8CnwgTWF0Y2ggb25lIG9yZGVyIChzaW5nbGUgdHJhZGUpIHwgfjI4NS0zMDUgbnMgfAp8IFByb2Nlc3MgMSwwMDAgb3JkZXJzIHwgfjAuOC0xLjMgbXMgKH4wLjgtMS4yNU0gb3JkZXJzL3NlYykgfAp8IFByb2Nlc3MgMTAsMDAwIG9yZGVycyB8IH42LjktMTAuMCBtcyAofjEuMC0xLjQ1TSBvcmRlcnMvc2VjKSB8CnwgQ2FuY2VsIG9yZGVyIHwgfjI3NS0yOTAgbnMgfAoKT3JkZXJzIGFuZCB0cmFkZXMgdXNlZCB0byBjYXJyeSBhIGBzdGQ6OnN0cmluZyBzeW1ib2xgLCB3aGljaCBtYWRlIGV2ZXJ5IGNvcHkgaW4gdGhlIG1hdGNoaW5nIGhvdCBwYXRoIGNvcHkgYSAzMi1ieXRlIHN0cmluZyBvYmplY3Qgd2l0aCBzbWFsbC1zdHJpbmcgYm9va2tlZXBpbmcuIGBTeW1ib2xgIGlzIGEgMTYtYnl0ZSBpbmxpbmUgYXJyYXksIHNvIGBPcmRlcmAgc2hydW5rIGZyb20gOTYgdG8gODAgYnl0ZXMgYW5kIGBUcmFkZWAgZnJvbSA3MiB0byA1NiBieXRlcy4gT24gdGhlIHNhbWUgVk0sIGBCTV9NYXRjaE9uZWAgZHJvcHBlZCBmcm9tIGFib3V0IDQwMCBucyB0byBhYm91dCAyOTAgbnMsIGFuZCBgQk1fUHJvY2Vzc04vMTAwMDBgIGRyb3BwZWQgZnJvbSBhYm91dCA5LjggbXMgdG8gYWJvdXQgNy0xMCBtcy4gYEJNX0FkZE9yZGVyYCBzdGF5ZWQgYWJvdXQgdGhlIHNhbWUgYmVjYXVzZSB0aGUgb2xkIHN5bWJvbCBhbHJlYWR5IGZpdCBpbiBzbWFsbC1zdHJpbmcgc3RvcmFnZS4KCiMjIFRlc3RzIGFuZCBDSQoKLSBgY3Rlc3RgIHJ1bnMgb25lIEdvb2dsZVRlc3QgYmluYXJ5IHdpdGggODYgdGVzdCBjYXNlczogbW9uZXksIGNoZWNrZWQgbXVsdGlwbHksIGJvb2ssIG1hdGNoaW5nLCBsaWZlY3ljbGUsIGV2ZW50IGxvZywgcmVwbGF5LCBzdG9wIG9yZGVycywgcXVvdGUgdHJpZ2dlcnMsIHN0b3AgcmVwbGFjZSwgbG9nIGNvbXBhY3Rpb24sIHNlbGYtdHJhZGUgcHJldmVudGlvbiwgc2hhcmRpbmcsIHN5bWJvbCBsaW1pdHMsIGZlZWQgcGFyc2luZywgY29uY3VycmVuY3kgYW5kIHJhbmRvbWl6ZWQgaW52YXJpYW50cy4KLSBHaXRIdWIgQWN0aW9ucyBydW5zIHRoZSBzYW1lIGJ1aWxkIGFuZCBgY3Rlc3RgIGluIFJlbGVhc2Ugb24gYHVidW50dS1sYXRlc3RgIGFuZCBgd2luZG93cy1sYXRlc3RgIGZvciBwdXNoZXMgdG8gYG1haW5gIGFuZCBwdWxsIHJlcXVlc3RzLgoKIyMgS25vd24gbGltaXRzIGFuZCBuZXh0IHN0ZXBzCgotIExpdmUgZXhjaGFuZ2UgZmVlZCBwcm90b2NvbHMgKElUQ0gsIE9VQ0gsIEZJWCkgYXJlIG5vdCBpbmNsdWRlZCB5ZXQuIGBDc3ZGZWVkYCBpcyBhIHRleHQgYWRhcHRlci4KLSBTeW1ib2xzIGFyZSBsaW1pdGVkIHRvIDE2IGJ5dGVzLiBMb25nZXIgbmFtZXMgdGhyb3cgYHN0ZDo6aW52YWxpZF9hcmd1bWVudGAgaW4gdGhlIGxpYnJhcnk7IGBDc3ZGZWVkYCBza2lwcyB0aG9zZSBsaW5lcy4KLSBTdG9wIG9yZGVycyB0cmlnZ2VyIG9uIHRyYWRlIHByaWNlIGFuZCB0b3Atb2YtYm9vayBxdW90ZSB0b3VjaGVzLCBidXQgbm90IG9uIGRlZXBlciBib29rIGxldmVscyBvciBvbiBjYW5jZWwtZHJpdmVuIHF1b3RlIGNoYW5nZXMuCi0gTm8gaWNlYmVyZywgdHJhaWxpbmcgb3IgcGVnZ2VkIG9yZGVycy4KLSBgUmVqZWN0SW5jb21pbmdgIHNlbGYtdHJhZGUgcHJldmVudGlvbiBkb2VzIG5vdCBhcHBseSB0byBvcmRlcnMgY3JlYXRlZCBieSBhIHN0b3AgdHJpZ2dlci4gYENhbmNlbFJlc3RpbmdgIGRvZXMgYXBwbHkuCi0gU2hhcmRzIGxpdmUgaW4gb25lIHByb2Nlc3MuIENyb3NzLXByb2Nlc3MgZGlzdHJpYnV0aW9uIGFuZCBvcmRlci1ib29rIG1hcmtldCBkYXRhIHB1Ymxpc2hpbmcgYXJlIGZ1dHVyZSB3b3JrLgo=
+# matching-engine
+
+[![CI](https://github.com/Akinmoldun/matching-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Akinmoldun/matching-engine/actions/workflows/ci.yml)
+
+A price-time priority limit order book and matching engine written in C++17. It handles limit, market, stop and stop-limit orders, records every state change in an append-only event log, rebuilds book state by replay, and runs many instruments in parallel with one book per symbol.
+
+This is the trading-side sibling of my [LedgerX](https://github.com/Akinmoldun/LedgerX) project. LedgerX moves and records money. This engine matches orders and records fills.
+
+## Where this comes from: the LedgerX link
+
+I built [LedgerX](https://github.com/Akinmoldun/LedgerX) first: a double-entry financial ledger API in Java with deterministic locking, an append-only event log and explicit design decisions in `DECISIONS.md`. Several ideas from that project are reused here:
+
+| Idea | In LedgerX | In this engine |
+|---|---|---|
+| Exact money | `amountMinor` as `long` plus an ISO-4217 currency code; no floating point in money paths | `Money` uses `int64_t` minor units plus a 3-letter currency code; `Price` and `Quantity` are integer ticks |
+| Append-only history | `ledger_events` and `audit_log` store every change | `EventLog` stores accepted, rejected, cancelled, replaced, triggered and trade events |
+| State from history | Audit and reconciliation read the event history | `EventLog::replay()` rebuilds the order book from the log |
+| Documented trade-offs | `DECISIONS.md` and README trade-off section | Design decisions below, plus a simple architecture |
+| Safe arithmetic | Database constraints and checked operations | `checked_mul` detects overflow with a portable fallback |
+
+The engine does not depend on LedgerX. It applies the same mindset to a different problem: keep money exact, keep a full audit trail, and make choices explicit.
+
+## Features
+
+- **Price-time priority matching**: best price first, FIFO inside a price level.
+- **Order types**: limit, market, stop (stop-market) and stop-limit.
+- **Order lifecycle**: process, cancel, replace. Replace cancels and re-adds, so the order keeps its ID but loses time priority. Replace also works on waiting stop orders.
+- **Event log**: append, serialize, deserialize, replay. Each event has a monotonic sequence number. `compact_log()` rewrites the log as one accept per resting or waiting order.
+- **Self-trade prevention**: an opt-in `Engine` policy (`Allow`, `CancelResting`, `RejectIncoming`) acts on non-zero `account_id` values.
+- **Multi-instrument sharding**: `ShardedEngine` routes each order to the book for its symbol. Each instrument has its own book and its own lock.
+- **Text market-data feed**: `CsvFeed` reads order messages from a CSV stream and routes them into the sharded engine.
+- **Thread-safe input queue**: `ThreadSafeQueue` lets producer threads hand orders to the engine.
+- **Strict warnings**: GCC and Clang build with `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion`; MSVC builds with `/W4 /permissive- /utf-8`.
+- **CI**: GitHub Actions builds and runs `ctest` in Release on Linux and Windows.
+
+## Project layout
+
+```text
+include/
+  money/money.hpp        Money, Price, Quantity, checked_mul
+  order/order.hpp        Order, Trade, Symbol, Side, OrderType
+  book/price_level.hpp   PriceLevel (FIFO deque, total qty)
+  book/order_book.hpp    OrderBook (price maps + order index)
+  matching/engine.hpp    match_order, valid_order, Engine (lifecycle, stops, events)
+  events/event.hpp       Event types and payloads
+  events/log.hpp         EventLog (append, replay, serialize)
+  gateway/queue.hpp      ThreadSafeQueue
+  engine/sharded_engine.hpp  ShardedEngine (one book per symbol)
+  feed/csv_feed.hpp      CsvFeed (CSV market-data feed adapter)
+src/                     implementations of the headers above + main.cpp (CLI)
+tests/*.cpp              87 GoogleTest cases
+benches/bench_main.cpp   Google Benchmark cases
+data/sample_feed.csv     sample feed file for the CLI
+CMakeLists.txt           build, tests, benchmarks, warning flags
+.github/workflows/ci.yml Linux + Windows Release CI
+```
+
+## Build, test and benchmark
+
+You need CMake 3.20+ and a C++17 compiler. CMake downloads GoogleTest and Google Benchmark with `FetchContent`.
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/matching_engine_bench
+```
+
+The default build type is Release. On a multi-config generator, such as Visual Studio, pass `--config Release` to the build and `-C Release` to `ctest`.
+
+## Using the CLI
+
+```bash
+# Built-in demo
+./build/matching_engine_main
+
+# Simple single-instrument CSV: side,price,qty[,id]
+./build/matching_engine_main --orders orders.csv
+
+# Market-data feed with symbols and stop orders
+./build/matching_engine_main --feed data/sample_feed.csv
+```
+
+### Feed format
+
+One order per line:
+
+```text
+symbol,side,type,price,qty[,stop_price][,id]
+```
+
+- `side`: `buy` or `sell`
+- `type`: `limit`, `market`, `stop`, `stoplimit` (also `stop-limit`)
+- `price`, `qty`, `stop_price`: integer ticks
+- `symbol`: up to 16 bytes. Longer symbols are skipped and counted as bad lines.
+- `id`: optional. If missing, the feed assigns the next ID.
+- Blank lines, lines starting with `#`, and a header line starting with `symbol,` are skipped.
+- Bad lines are skipped and counted. The CLI prints a summary when a file contains bad lines.
+
+## Matching rules
+
+- **Price-time priority**: an incoming order matches the best opposite price first. Inside one price level, older orders match first.
+- **Trade price**: the resting order's price.
+- **Limit order**: matches while the opposite best price crosses its limit. A remainder rests in the book.
+- **Market order**: matches at any price. A remainder is cancelled and logged as `OrderCancelled`.
+- **Stop order** (stop-market): waits outside the book until it triggers. A buy stop triggers when a trade prints at or above its stop price, or when the best ask is at or above its stop price. A sell stop triggers when a trade prints at or below its stop price, or when the best bid is at or below its stop price. It then becomes a market order and matches.
+- **Stop-limit order**: uses the same trigger rule, then becomes a limit order at its limit price.
+- **Stop cascade**: when a triggered stop order causes new trades, those trades can trigger more stops. The engine drains this queue until no stop is left to trigger.
+- **Untriggered stops** stay out of the order book. You can cancel or replace them. Replace gives the stop order a new limit price, quantity and timestamp; the stop price stays the same.
+- **Stop trigger timing**: quote triggers are checked after an order is processed or replaced. Placing a stop order does not trigger it by itself, even when the quote already touches the stop price. A later trade or order event will trigger it.
+- **Self-trades** are allowed by default. Set `SelfTradePolicy::CancelResting` to cancel resting orders with the same non-zero account, or `SelfTradePolicy::RejectIncoming` to reject the incoming order with reason `self-trade prevented`. Account `0` means no account and never triggers self-trade prevention.
+- **Duplicate IDs** are rejected while the order is resting or waiting as a stop.
+
+## Event log and replay
+
+Every accepted operation writes events in order: `OrderAccepted`, `TradeExecuted`, `OrderCancelled`, `OrderReplaced`, `StopTriggered` and `OrderRejected`. Trade events carry the fill price, quantity and both order IDs.
+
+`EventLog::replay()` starts from an empty book and re-applies accepted orders, triggered stops and cancels. This rebuilds the order book state. Untriggered stop orders are not part of the replayed book because they were never in the book.
+
+The log can be serialized to bytes and loaded back. Replay of a loaded log gives the same book.
+
+`Engine::compact_log()` replaces the log with one `OrderAccepted` event per resting book order and per waiting stop order, in timestamp order. Replay of the compacted log gives the same book and the same remaining quantities. Older trade and cancel events are removed, so trade history is not kept after compaction.
+
+## Multi-instrument sharding
+
+`ShardedEngine` keeps one `Engine` per symbol:
+
+```cpp
+ShardedEngine router;
+router.submit(order);          // routes by order.symbol
+router.best_bid("AAPL");
+router.best_ask("AAPL");
+router.instrument_count();
+```
+
+- Each symbol has its own lock and its own thread-safe book, so different symbols do not block each other.
+- Orders for the same symbol use the same shard and keep FIFO order.
+- The map of symbols is locked only to find or create a shard.
+- The shard map is keyed by `Symbol`, so routing compares a fixed 16-byte value and does not allocate.
+
+## Market-data feed
+
+`CsvFeed` is a text feed adapter. It turns CSV lines from any `std::istream` (a file or stdin) into `Order` messages. The CLI `--feed` mode pipes them into a `ShardedEngine` and prints trades and final top-of-book per symbol. See `data/sample_feed.csv`.
+
+This is a file or stream adapter, not a live exchange protocol. Binary exchange protocols such as ITCH, OUCH or FIX are listed under future work.
+
+## Design decisions and trade-offs
+
+- **Money as integer minor units**: `Price` and `Quantity` hold `int64_t` ticks. No floating point touches money. `checked_mul` is provided as a helper for callers and returns `std::nullopt` on overflow, but the engine itself does not multiply prices or quantities, so it is not on the matching hot path. GCC and Clang use `__int128`; MSVC uses a portable bounds check.
+- **Inline fixed-size symbol**: `Order` and `Trade` store a `Symbol` with a 16-byte zero-padded buffer, not a `std::string`. Copying an order or trade is a plain 16-byte copy with no allocation or string bookkeeping. `ShardedEngine` keys its shard map by `Symbol`, so routing stays per symbol. Symbols longer than 16 bytes throw `std::invalid_argument` instead of being truncated; `CsvFeed` skips such lines and counts them.
+- **Quote triggers use the top of book**: a buy stop fires on `best_ask >= stop_price`, and a sell stop fires on `best_bid <= stop_price`. The trigger is evaluated after order processing and replace, not when the stop is placed. This prevents a stop from firing on the same book state that existed when it arrived, but it also means a stop placed while the quote is already through its price waits for the next event.
+- **Self-trade prevention is opt-in**: the default is `Allow`, which keeps the old behavior. `CancelResting` logs an `OrderCancelled` for each same-account resting order it removes, so replay stays correct. `RejectIncoming` checks incoming non-stop orders and logs `OrderRejected`; orders created by a stop trigger skip that check, but `CancelResting` still applies to them.
+- **Compaction drops history**: `compact_log()` keeps only current state, not the path that built it. The cost is loss of old trade and cancel events; the benefit is a smaller log.
+- **One single-threaded engine per instrument, sharded by symbol**: a single-threaded book is simple and fast. Cross-instrument parallelism comes from sharding, not from locks inside the book. The cost is one lock per shard on `submit` and no cross-instrument atomic snapshot.
+- **Event log as the source of truth**: replay gives audit and recovery. The cost is memory for the log, which grows with every event. Snapshots would be the next step for long-running books.
+- **Replace = cancel + re-add**: keeps one ID but loses time priority. This is simple and matches the common exchange rule.
+- **Stop orders held outside the book**: stops do not add liquidity until triggered. Untriggered stops are not rebuilt by `replay()`, only the book is.
+- **Market remainder cancelled**: a market order never rests. The cancel is logged so the log shows where the quantity went.
+- **Note on quantity**: a partially filled limit order that rests keeps `original_qty` equal to the full incoming quantity. Its `qty` is the remainder. This keeps audit data complete.
+
+## Benchmarks
+
+Benchmark times include setup time (order construction and insertion into the book where applicable).
+
+Release build on a shared 2-core VM. Times vary between runs on this VM, so each row gives the range seen across several runs. Run `matching_engine_bench` to reproduce.
+
+| Benchmark | Time |
+|---|---|
+| Add order (empty book) | ~230-260 ns |
+| Match one order (single trade) | ~285-305 ns |
+| Process 1,000 orders | ~0.8-1.3 ms (~0.8-1.25M orders/sec) |
+| Process 10,000 orders | ~6.9-10.0 ms (~1.0-1.45M orders/sec) |
+| Cancel order | ~275-290 ns |
+
+Orders and trades used to carry a `std::string symbol`, which made every copy in the matching hot path copy a 32-byte string object with small-string bookkeeping. `Symbol` is a 16-byte inline array, so `Order` shrunk from 96 to 80 bytes and `Trade` from 72 to 56 bytes. On the same VM, `BM_MatchOne` dropped from about 400 ns to about 290 ns, and `BM_ProcessN/10000` dropped from about 9.8 ms to about 7-10 ms. `BM_AddOrder` stayed about the same because the old symbol already fit in small-string storage.
+
+## Tests and CI
+
+- `ctest` runs one GoogleTest binary with 87 test cases: money, checked multiply, book, matching, lifecycle, event log, replay, stop orders, quote triggers, stop replace, log compaction, self-trade prevention, sharding, symbol limits, feed parsing, concurrency and randomized invariants.
+- GitHub Actions runs the same build and `ctest` in Release on `ubuntu-latest` and `windows-latest` for pushes to `main` and pull requests.
+
+## Known limits and next steps
+
+- Live exchange feed protocols (ITCH, OUCH, FIX) are not included yet. `CsvFeed` is a text adapter.
+- Symbols are limited to 16 bytes. Longer names throw `std::invalid_argument` in the library; `CsvFeed` skips those lines.
+- Stop orders trigger on trade price and top-of-book quote touches, but not on deeper book levels or on cancel-driven quote changes.
+- No iceberg, trailing or pegged orders.
+- `RejectIncoming` self-trade prevention does not apply to orders created by a stop trigger. `CancelResting` does apply.
+- Shards live in one process. Cross-process distribution and order-book market data publishing are future work.
