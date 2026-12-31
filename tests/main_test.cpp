@@ -16,6 +16,12 @@
 #include <thread>
 #include <vector>
 #include <random>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <unistd.h>
+#include <limits.h>
+#endif
 
 using namespace me;
 
@@ -499,17 +505,42 @@ TEST(EventTest, EventCountReasonable) {
 
 // ---- CLI input handling (bug 6) ----
 namespace {
+std::filesystem::path exe_dir() {
+#ifdef _WIN32
+    char buf[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, buf, MAX_PATH);
+    if (n > 0 && n < MAX_PATH) return std::filesystem::path(buf).parent_path();
+    return std::filesystem::current_path();
+#else
+    char buf[4096];
+    ssize_t len = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (len != -1) { buf[len] = '\0'; return std::filesystem::path(buf).parent_path(); }
+    return std::filesystem::current_path();
+#endif
+}
+
 std::filesystem::path find_cli_binary() {
-    std::vector<std::filesystem::path> candidates = {
-        "matching_engine_main", "matching_engine_main.exe",
-        "./matching_engine_main", "./matching_engine_main.exe",
-        "build-ci/matching_engine_main", "build-ci/matching_engine_main.exe",
-        "build/matching_engine_main", "build/matching_engine_main.exe",
-        "../matching_engine_main", "../matching_engine_main.exe",
-        "Release/matching_engine_main.exe", "Debug/matching_engine_main.exe",
-        "./Release/matching_engine_main.exe", "./Debug/matching_engine_main.exe",
-        "build/Release/matching_engine_main.exe",
-        "build/Debug/matching_engine_main.exe"};
+    std::vector<std::filesystem::path> candidates;
+    auto ed = exe_dir();
+    candidates.push_back(ed / "matching_engine_main");
+    candidates.push_back(ed / "matching_engine_main.exe");
+    // also search current working directory relatives
+    candidates.push_back("matching_engine_main");
+    candidates.push_back("matching_engine_main.exe");
+    candidates.push_back("./matching_engine_main");
+    candidates.push_back("./matching_engine_main.exe");
+    candidates.push_back("build-ci/matching_engine_main");
+    candidates.push_back("build-ci/matching_engine_main.exe");
+    candidates.push_back("build/matching_engine_main");
+    candidates.push_back("build/matching_engine_main.exe");
+    candidates.push_back("../matching_engine_main");
+    candidates.push_back("../matching_engine_main.exe");
+    candidates.push_back("Release/matching_engine_main.exe");
+    candidates.push_back("Debug/matching_engine_main.exe");
+    candidates.push_back("./Release/matching_engine_main.exe");
+    candidates.push_back("./Debug/matching_engine_main.exe");
+    candidates.push_back("build/Release/matching_engine_main.exe");
+    candidates.push_back("build/Debug/matching_engine_main.exe");
     for (const auto& c : candidates) {
         if (std::filesystem::exists(c)) return std::filesystem::absolute(c);
     }
