@@ -37,7 +37,7 @@ The engine does not depend on LedgerX. It applies the same mindset to a differen
 ```text
 include/
   money/money.hpp        Money, Price, Quantity, checked_mul
-  order/order.hpp        Order, Trade, Side, OrderType
+  order/order.hpp        Order, Trade, Symbol, Side, OrderType
   book/price_level.hpp   PriceLevel (FIFO deque, total qty)
   book/order_book.hpp    OrderBook (price maps + order index)
   matching/engine.hpp    match_order, valid_order, Engine (lifecycle, stops, events)
@@ -91,6 +91,7 @@ symbol,side,type,price,qty[,stop_price][,id]
 - `side`: `buy` or `sell`
 - `type`: `limit`, `market`, `stop`, `stoplimit` (also `stop-limit`)
 - `price`, `qty`, `stop_price`: integer ticks
+- `symbol`: up to 16 bytes. Longer symbols are skipped and counted as bad lines.
 - `id`: optional. If missing, the feed assigns the next ID.
 - Blank lines, lines starting with `#`, and a header line starting with `symbol,` are skipped.
 - Bad lines are skipped and counted. The CLI prints a summary when a file contains bad lines.
@@ -133,6 +134,7 @@ router.instrument_count();
 - Each symbol has its own lock and its own thread-safe book, so different symbols do not block each other.
 - Orders for the same symbol use the same shard and keep FIFO order.
 - The map of symbols is locked only to find or create a shard.
+- The shard map is keyed by `Symbol`, so routing compares a fixed 16-byte value and does not allocate.
 
 ## Market-data feed
 
@@ -143,6 +145,7 @@ This is a file or stream adapter, not a live exchange protocol. Binary exchange 
 ## Design decisions and trade-offs
 
 - **Money as integer minor units**: `Price` and `Quantity` hold `int64_t` ticks. No floating point touches money. `checked_mul` guards multiplications and returns `std::nullopt` on overflow. GCC and Clang use `__int128`; MSVC uses a portable bounds check.
+- **Inline fixed-size symbol**: `Order` and `Trade` store a `Symbol` with a 16-byte zero-padded buffer, not a `std::string`. Copying an order or trade is a plain 16-byte copy with no allocation or string bookkeeping. `ShardedEngine` keys its shard map by `Symbol`, so routing stays per symbol. Symbols longer than 16 bytes throw `std::invalid_argument` instead of being truncated; `CsvFeed` skips such lines and counts them.
 - **One single-threaded engine per instrument, sharded by symbol**: a single-threaded book is simple and fast. Cross-instrument parallelism comes from sharding, not from locks inside the book. The cost is one lock per shard on `submit` and no cross-instrument atomic snapshot.
 - **Event log as the source of truth**: replay gives audit and recovery. The cost is memory for the log, which grows with every event. Snapshots would be the next step for long-running books.
 - **Replace = cancel + re-add**: keeps one ID but loses time priority. This is simple and matches the common exchange rule.
@@ -152,17 +155,17 @@ This is a file or stream adapter, not a live exchange protocol. Binary exchange 
 
 ## Benchmarks
 
-Release build on 2 cores at about 3.3 GHz. Run `matching_engine_bench` to reproduce.
+Release build on a shared 2-core VM. Times vary between runs on this VM, so each row gives the range seen across several runs. Run `matching_engine_bench` to reproduce.
 
 | Benchmark | Time |
 |---|---|
-| Add order (empty book) | ~242 ns |
-| Match one order (single trade) | ~417 ns |
-| Process 1,000 orders | ~1.16 ms (~0.9M orders/sec) |
-| Process 10,000 orders | ~9.8 ms (~1.0M orders/sec) |
-| Cancel order | ~291 ns |
+| Add order (empty book) | ~230-260 ns |
+| Match one order (single trade) | ~285-305 ns |
+| Process 1,000 orders | ~0.8-1.3 ms (~0.8-1.25M orders/sec) |
+| Process 10,000 orders | ~6.9-10.0 ms (~1.0-1.45M orders/sec) |
+| Cancel order | ~275-290 ns |
 
-These numbers were measured after adding the `symbol` field to orders and trades. That field uses `std::string` (small string storage), so copying orders and trades now costs more than in earlier runs.
+Orders and trades used to carry a `std::string symbol`, which made every copy in the matching hot path copy a 32-byte string object with small-string bookkeeping. `Symbol` is a 16-byte inline array, so `Order` shrunk from 96 to 80 bytes and `Trade` from 72 to 56 bytes. On the same VM, `BM_MatchOne` dropped from about 400 ns to about 290 ns, and `BM_ProcessN/10000` dropped from about 9.8 ms to about 7-10 ms. `BM_AddOrder` stayed about the same because the old symbol already fit in small-string storage.
 
 ## Tests and CI
 
@@ -172,6 +175,7 @@ These numbers were measured after adding the `symbol` field to orders and trades
 ## Known limits and next steps
 
 - Live exchange feed protocols (ITCH, OUCH, FIX) are not included. `CsvFeed` is a text adapter.
+- Symbols are limited to 16 bytes. Longer names throw `std::invalid_argument` in the library; `CsvFeed` skips those lines.
 - Stop orders trigger on trade price only, not on quote changes.
 - Replace does not apply to stop orders.
 - No snapshot compaction for the event log.
