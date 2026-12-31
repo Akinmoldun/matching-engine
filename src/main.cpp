@@ -2,6 +2,7 @@
 #include "feed/csv_feed.hpp"
 #include "matching/engine.hpp"
 #include <algorithm>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <sstream>
