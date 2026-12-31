@@ -14,6 +14,10 @@ std::vector<Trade> match_order(OrderBook& book, const Order& incoming);
 // Validation
 bool valid_order(const Order& o, std::string& reason);
 
+// What to do when an incoming order would trade against a resting order
+// with the same non-zero account_id. Default Allow keeps the old behavior.
+enum class SelfTradePolicy { Allow, CancelResting, RejectIncoming };
+
 // High-level engine: validates, matches, logs events, manages lifecycle.
 // Each Engine owns one instrument. Use ShardedEngine for many instruments.
 class Engine {
@@ -39,14 +43,26 @@ public:
     bool has_order(OrderId id) const;
     size_t stop_order_count() const { return stop_orders_.size(); }
 
+    void set_self_trade_policy(SelfTradePolicy policy) { self_trade_policy_ = policy; }
+    SelfTradePolicy self_trade_policy() const { return self_trade_policy_; }
+
+    // Replaces the event log with one OrderAccepted per resting order and
+    // waiting stop order, in ts order. Replaying the compacted log gives the
+    // same book. Older events are removed.
+    void compact_log();
+
 private:
     std::vector<Trade> execute(const Order& ord);
-    // Triggers stops hit by these trades (cascading). Returns the trades caused by stops.
+    // Triggers stops hit by these trades or by the current top of book
+    // (cascading). Returns the trades caused by stops.
     std::vector<Trade> trigger_stops(const std::vector<Trade>& trades);
+    bool crosses_self(const Order& ord) const;
+    void cancel_self_resting(const Order& ord);
 
     OrderBook book_;
     EventLog log_;
     std::vector<Order> stop_orders_; // accepted, waiting for trigger
+    SelfTradePolicy self_trade_policy_ = SelfTradePolicy::Allow;
 };
 
 } // namespace me

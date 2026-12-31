@@ -12,6 +12,10 @@ public:
     size_t size() const { return events_.size(); }
     void clear() { events_.clear(); seq_counter_ = 0; }
 
+    // Replaces the log with one OrderAccepted per resting book order and per
+    // waiting stop order, in ts order. Replay then rebuilds the same book.
+    void compact(const OrderBook& book, const std::vector<Order>& stops = {});
+
     // Rebuild book state from events (no re-logging).
     OrderBook replay() const;
 

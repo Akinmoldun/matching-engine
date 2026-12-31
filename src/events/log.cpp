@@ -1,6 +1,7 @@
 #include "events/log.hpp"
 #include "matching/engine.hpp"
 #include "events/event.hpp"
+#include <algorithm>
 
 namespace me {
 
@@ -9,6 +10,29 @@ uint64_t EventLog::append(Event e) {
     else if (e.seq > seq_counter_) seq_counter_ = e.seq;
     events_.push_back(e);
     return e.seq;
+}
+
+void EventLog::compact(const OrderBook& book, const std::vector<Order>& stops) {
+    std::vector<const Order*> keep;
+    for (const auto& entry : book.bids)
+        for (const auto& o : entry.second.orders) keep.push_back(&o);
+    for (const auto& entry : book.asks)
+        for (const auto& o : entry.second.orders) keep.push_back(&o);
+    for (const auto& o : stops) keep.push_back(&o);
+    std::sort(keep.begin(), keep.end(),
+              [](const Order* a, const Order* b) { return a->ts < b->ts; });
+
+    events_.clear();
+    seq_counter_ = 0;
+    for (const Order* o : keep) {
+        Event e;
+        e.ts = o->ts;
+        e.type = EventType::OrderAccepted;
+        OrderAcceptedPayload p;
+        p.order = *o;
+        e.payload = p;
+        append(e);
+    }
 }
 
 OrderBook EventLog::replay() const {
