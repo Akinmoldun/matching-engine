@@ -110,7 +110,7 @@ TEST(StopTest, DuplicateStopIdRejected) {
 
 TEST(StopTest, ReplayAfterStopTrigger) {
     Engine e;
-    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(1), Quantity(1), 0, 0});
+    e.process(Order{1, Side::Sell, OrderType::Limit, Price(1005), Quantity(5), Quantity(5), 0, 0});
     e.process(make_stop(2, Side::Buy, OrderType::Stop, 0, 3, 1005));
     e.process(Order{3, Side::Buy, OrderType::Limit, Price(1005), Quantity(2), Quantity(2), 0, 0});
     auto book2 = e.log().replay();
