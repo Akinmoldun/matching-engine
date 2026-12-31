@@ -24,8 +24,9 @@ The engine does not depend on LedgerX. It applies the same mindset to a differen
 
 - **Price-time priority matching**: best price first, FIFO inside a price level.
 - **Order types**: limit, market, stop (stop-market) and stop-limit.
-- **Order lifecycle**: process, cancel, replace. Replace cancels and re-adds, so the order keeps its ID but loses time priority.
-- **Event log**: append, serialize, deserialize, replay. Each event has a monotonic sequence number.
+- **Order lifecycle**: process, cancel, replace. Replace cancels and re-adds, so the order keeps its ID but loses time priority. Replace also works on waiting stop orders.
+- **Event log**: append, serialize, deserialize, replay. Each event has a monotonic sequence number. `compact_log()` rewrites the log as one accept per resting or waiting order.
+- **Self-trade prevention**: an opt-in `Engine` policy (`Allow`, `CancelResting`, `RejectIncoming`) acts on non-zero `account_id` values.
 - **Multi-instrument sharding**: `ShardedEngine` routes each order to the book for its symbol. Each instrument has its own book and its own lock.
 - **Text market-data feed**: `CsvFeed` reads order messages from a CSV stream and routes them into the sharded engine.
 - **Thread-safe input queue**: `ThreadSafeQueue` lets producer threads hand orders to the engine.
@@ -47,7 +48,7 @@ include/
   engine/sharded_engine.hpp  ShardedEngine (one book per symbol)
   feed/csv_feed.hpp      CsvFeed (CSV market-data feed adapter)
 src/                     implementations of the headers above + main.cpp (CLI)
-tests/main_test.cpp      72 GoogleTest cases
+tests/*.cpp              81 GoogleTest cases
 benches/bench_main.cpp   Google Benchmark cases
 data/sample_feed.csv     sample feed file for the CLI
 CMakeLists.txt           build, tests, benchmarks, warning flags
@@ -102,14 +103,13 @@ symbol,side,type,price,qty[,stop_price][,id]
 - **Trade price**: the resting order's price.
 - **Limit order**: matches while the opposite best price crosses its limit. A remainder rests in the book.
 - **Market order**: matches at any price. A remainder is cancelled and logged as `OrderCancelled`.
-- **Stop order** (stop-market): waits outside the book until a trade prints at or above its stop price (buy) or at or below its stop price (sell). It then becomes a market order and matches.
+- **Stop order** (stop-market): waits outside the book until it triggers. A buy stop triggers when a trade prints at or above its stop price, or when the best ask is at or above its stop price. A sell stop triggers when a trade prints at or below its stop price, or when the best bid is at or below its stop price. It then becomes a market order and matches.
 - **Stop-limit order**: uses the same trigger rule, then becomes a limit order at its limit price.
 - **Stop cascade**: when a triggered stop order causes new trades, those trades can trigger more stops. The engine drains this queue until no stop is left to trigger.
-- **Untriggered stops** stay out of the order book. You can cancel them. Replace works on resting book orders only.
-- **Self-trades** are allowed in this engine. A real venue may prefer to prevent them.
+- **Untriggered stops** stay out of the order book. You can cancel or replace them. Replace gives the stop order a new limit price, quantity and timestamp; the stop price stays the same.
+- **Stop trigger timing**: quote triggers are checked after an order is processed or replaced. Placing a stop order does not trigger it by itself, even when the quote already touches the stop price. A later trade or order event will trigger it.
+- **Self-trades** are allowed by default. Set `SelfTradePolicy::CancelResting` to cancel resting orders with the same non-zero account, or `SelfTradePolicy::RejectIncoming` to reject the incoming order with reason `self-trade prevented`. Account `0` means no account and never triggers self-trade prevention.
 - **Duplicate IDs** are rejected while the order is resting or waiting as a stop.
-
-Stop triggering uses the last trade price only. An order that rests without trading does not trigger stops.
 
 ## Event log and replay
 
@@ -118,6 +118,8 @@ Every accepted operation writes events in order: `OrderAccepted`, `TradeExecuted
 `EventLog::replay()` starts from an empty book and re-applies accepted orders, triggered stops and cancels. This rebuilds the order book state. Untriggered stop orders are not part of the replayed book because they were never in the book.
 
 The log can be serialized to bytes and loaded back. Replay of a loaded log gives the same book.
+
+`Engine::compact_log()` replaces the log with one `OrderAccepted` event per resting book order and per waiting stop order, in timestamp order. Replay of the compacted log gives the same book and the same remaining quantities. Older trade and cancel events are removed, so trade history is not kept after compaction.
 
 ## Multi-instrument sharding
 
@@ -146,6 +148,9 @@ This is a file or stream adapter, not a live exchange protocol. Binary exchange 
 
 - **Money as integer minor units**: `Price` and `Quantity` hold `int64_t` ticks. No floating point touches money. `checked_mul` guards multiplications and returns `std::nullopt` on overflow. GCC and Clang use `__int128`; MSVC uses a portable bounds check.
 - **Inline fixed-size symbol**: `Order` and `Trade` store a `Symbol` with a 16-byte zero-padded buffer, not a `std::string`. Copying an order or trade is a plain 16-byte copy with no allocation or string bookkeeping. `ShardedEngine` keys its shard map by `Symbol`, so routing stays per symbol. Symbols longer than 16 bytes throw `std::invalid_argument` instead of being truncated; `CsvFeed` skips such lines and counts them.
+- **Quote triggers use the top of book**: a buy stop fires on `best_ask >= stop_price`, and a sell stop fires on `best_bid <= stop_price`. The trigger is evaluated after order processing and replace, not when the stop is placed. This prevents a stop from firing on the same book state that existed when it arrived, but it also means a stop placed while the quote is already through its price waits for the next event.
+- **Self-trade prevention is opt-in**: the default is `Allow`, which keeps the old behavior. `CancelResting` logs an `OrderCancelled` for each same-account resting order it removes, so replay stays correct. `RejectIncoming` checks incoming non-stop orders and logs `OrderRejected`; orders created by a stop trigger skip that check, but `CancelResting` still applies to them.
+- **Compaction drops history**: `compact_log()` keeps only current state, not the path that built it. The cost is loss of old trade and cancel events; the benefit is a smaller log.
 - **One single-threaded engine per instrument, sharded by symbol**: a single-threaded book is simple and fast. Cross-instrument parallelism comes from sharding, not from locks inside the book. The cost is one lock per shard on `submit` and no cross-instrument atomic snapshot.
 - **Event log as the source of truth**: replay gives audit and recovery. The cost is memory for the log, which grows with every event. Snapshots would be the next step for long-running books.
 - **Replace = cancel + re-add**: keeps one ID but loses time priority. This is simple and matches the common exchange rule.
@@ -169,15 +174,14 @@ Orders and trades used to carry a `std::string symbol`, which made every copy in
 
 ## Tests and CI
 
-- `ctest` runs one GoogleTest binary with 72 test cases: money, checked multiply, book, matching, lifecycle, event log, replay, stop orders, sharding, feed parsing, concurrency and randomized invariants.
+- `ctest` runs one GoogleTest binary with 81 test cases: money, checked multiply, book, matching, lifecycle, event log, replay, stop orders, quote triggers, stop replace, log compaction, self-trade prevention, sharding, symbol limits, feed parsing, concurrency and randomized invariants.
 - GitHub Actions runs the same build and `ctest` in Release on `ubuntu-latest` and `windows-latest` for pushes to `main` and pull requests.
 
 ## Known limits and next steps
 
-- Live exchange feed protocols (ITCH, OUCH, FIX) are not included. `CsvFeed` is a text adapter.
+- Live exchange feed protocols (ITCH, OUCH, FIX) are not included yet. `CsvFeed` is a text adapter.
 - Symbols are limited to 16 bytes. Longer names throw `std::invalid_argument` in the library; `CsvFeed` skips those lines.
-- Stop orders trigger on trade price only, not on quote changes.
-- Replace does not apply to stop orders.
-- No snapshot compaction for the event log.
-- No self-trade prevention, no iceberg or trailing orders.
+- Stop orders trigger on trade price and top-of-book quote touches, but not on deeper book levels or on cancel-driven quote changes.
+- No iceberg, trailing or pegged orders.
+- `RejectIncoming` self-trade prevention does not apply to orders created by a stop trigger. `CancelResting` does apply.
 - Shards live in one process. Cross-process distribution and order-book market data publishing are future work.
