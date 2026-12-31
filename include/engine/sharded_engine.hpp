@@ -3,6 +3,7 @@
 #include <memory>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -18,8 +19,8 @@ public:
     std::vector<std::string> symbols() const;
 
     // Thread-safe snapshots for one instrument.
-    std::optional<Price> best_bid(const std::string& symbol) const;
-    std::optional<Price> best_ask(const std::string& symbol) const;
+    std::optional<Price> best_bid(std::string_view symbol) const;
+    std::optional<Price> best_ask(std::string_view symbol) const;
 
 private:
     struct Shard {
@@ -27,11 +28,11 @@ private:
         Engine engine;
     };
 
-    Shard& shard_for(const std::string& symbol);
-    Shard* find_shard(const std::string& symbol) const;
+    Shard& shard_for(const Symbol& symbol);
+    Shard* find_shard(const Symbol& symbol) const;
 
     mutable std::mutex map_mtx_;
-    std::unordered_map<std::string, std::unique_ptr<Shard>> shards_;
+    std::unordered_map<Symbol, std::unique_ptr<Shard>> shards_;
 };
 
 } // namespace me

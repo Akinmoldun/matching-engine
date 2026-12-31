@@ -1,3 +1,10 @@
 #include "order/order.hpp"
-// Order logic is header-only value types. Implementation lives in book/engine.
-namespace me {}
+#include <ostream>
+
+namespace me {
+
+std::ostream& operator<<(std::ostream& os, const Symbol& symbol) {
+    return os << symbol.view();
+}
+
+} // namespace me
